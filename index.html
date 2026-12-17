@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квест «Цифровой след»</title>
+<meta name="claude:search" content="Интерактивный веб-квест для 7 класса о цифровом следе и защите личных данных. Ученик в роли стажера детективного агентства проходит три станции, собирает код и составляет личный чек-лист. Страница в цветах моря и песка, с лентой постов, ситуациями и подбором инструментов. Образовательная игра, урок цифровой безопасности.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbe7bd,#0a2b33);--card:light-dark(#fffaf0,#123d47);--ink:light-dark(#0d333b,#fdf0d2);--soft:light-dark(#4b6166,#b9cfcf);--line:light-dark(#d9bf86,#2c6470);--sea:light-dark(#0b7f8c,#07525d);--hot:light-dark(#d6362b,#ff8274);--hotbg:#d6362b;--ok:light-dark(#d5f0ea,#0f5a5c);--no:light-dark(#ffdcd5,#6b2d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Golos Text",sans-serif;font-weight:400;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(25px,4vw,36px)}h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+header{background:var(--sea);color:#fff}
+header .band{padding-bottom:24px}
+header svg{display:block;width:100%;height:clamp(250px,36vw,400px)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;text-align:start}
+button:hover:not(:disabled){border-color:var(--sea)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hotbg);border-color:var(--hotbg);color:#fff;font-weight:700}
+.go:disabled{opacity:.5}
+input[type=text],textarea{min-height:44px;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:9px 12px}
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
+#bar .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar span{font-size:15px}#bar b{font-family:"Dela Gothic One",sans-serif;font-weight:400;border:2px dashed var(--bg);border-radius:8px;padding:2px 12px}
+#bar b.on{background:#ffd9c9;color:#0d333b;border:2px solid #ffd9c9}
+section:nth-of-type(even){background:light-dark(#d8eeea,#0c3a43)}
+.lock{opacity:.75}.lock .body{display:none}.open .wait{display:none}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0}
+.post{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:16px}
+.post svg{display:block;width:100%}.post span{padding:10px 14px 12px;display:block}
+.post.hit{border-color:var(--hot);background:var(--no)}.post.safe{background:var(--ok)}
+.post em{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.say{background:var(--ok);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:72ch}.say.bad{background:var(--no)}.say:empty{display:none}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin:0 0 20px;padding:0;list-style:none}
+.dos li{border-bottom:1px solid var(--line);padding:8px 0}.dos b{display:block}.dos .q{color:var(--soft)}
+form.code{display:flex;gap:10px;flex-wrap:wrap;align-items:end}form.code label{flex:0 1 240px}form.code input{font-size:22px;font-weight:700;letter-spacing:.1em}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px}
+.case{background:var(--card);border-radius:18px;padding:20px}
+.msg{background:light-dark(#e3f0ef,#1d5560);border-radius:4px 16px 16px 16px;padding:10px 14px;margin-bottom:14px}
+.case button{display:flex;gap:12px;width:100%;margin-top:8px;background:none}.case button b{font-family:"Dela Gothic One",sans-serif;font-weight:400}
+.case .yes{background:var(--ok);border-color:var(--sea)}.case .nope{background:var(--no)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:18px}
+.pair button{display:block;width:100%;margin-bottom:10px}.pair small{display:block;font-size:15px;font-weight:600;margin-top:4px}
+.sel{border-color:var(--hot)!important;box-shadow:0 0 0 2px var(--hot)}.done{background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:19px;padding:0 0 6px}
+.ck{display:flex;gap:12px;align-items:start;padding:9px 0;cursor:pointer}.ck input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:#0b7f8c}
+#list{background:var(--card);border-radius:18px;padding:24px;margin-top:26px}#list ul{padding-left:22px;margin:6px 0 16px}#list li{margin:5px 0;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}ol li{margin:8px 0;overflow-wrap:anywhere}summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
+footer{background:var(--sea);color:#fff;font-size:15.5px}footer button{color:#fff;background:none;border-color:#fff}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="band"><div class="in">
+<h1>Цифровой след: дело Артема</h1>
+<p>Привет, стажер! Ты в агентстве «Цифровой детектив». Семикласснику Артему написал незнакомец, который знает его школу, адрес и даже имя мамы. Артем уверяет, что никому этого не рассказывал. Выясни, откуда незнакомец все узнал, и помоги убрать лишнее из сети.</p>
+<p><b>Правило агентства:</b> расследуем только страницу Артема, он выдуманный. Искать данные одноклассников, учителей и других реальных людей нельзя.</p>
+<button class="go" id="start" type="button">Начать расследование</button>
+</div></div>
+<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Следы на песке у моря, к каждому привязана бирка: школа, адрес, имя мамы">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b7f8c"/><stop offset="1" stop-color="#3fc0bf"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9c684"/><stop offset="1" stop-color="#fbe7bd"/></linearGradient>
+<g id="f"><path d="M-13-34C-13-54 13-56 15-34 16-18 9-12 8 0L-9 0C-10-12-14-20-13-34Z"/><path d="M-9 8H9C12 30-11 32-9 8Z"/></g></defs>
+<path fill="url(#w)" d="M0 0H800V190H0Z"/>
+<g fill="none" stroke="#bdeeea" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M90 38q30-12 60 0t60 0M470 26q30-12 60 0t60 0M290 72q30-12 60 0t60 0M650 80q25-10 50 0t50 0M30 96q25-10 50 0t50 0"/></g>
+<path fill="url(#s)" d="M0 150C120 110 210 172 340 146S590 108 800 152V420H0Z"/>
+<path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" d="M-10 150C120 110 210 172 340 146S590 108 810 152"/>
+<path fill="none" stroke="#c99f57" stroke-width="5" opacity=".5" d="M-10 164C120 124 210 186 340 160S590 122 810 166"/>
+<g fill="#b58542"><use href="#f" transform="translate(120 378) rotate(62)"/><use href="#f" transform="translate(196 318) rotate(66)"/><use href="#f" transform="translate(268 366) rotate(64)"/><use href="#f" transform="translate(346 290) rotate(60) scale(.94)"/><use href="#f" transform="translate(424 326) rotate(56) scale(.9)"/><use href="#f" transform="translate(484 248) rotate(50) scale(.84)"/><use href="#f" transform="translate(556 262) rotate(48) scale(.76)"/><use href="#f" transform="translate(602 200) rotate(44) scale(.66)"/></g>
+<g font-family="Golos Text,sans-serif" font-weight="700" font-size="20" fill="#0d333b" text-anchor="middle">
+<g fill="none" stroke="#d6362b" stroke-width="3"><path d="M268 366q20 18 44 16M346 290q-26-30-30-52M484 248q4-26-14-46"/></g>
+<g fill="#fffaf0"><rect x="306" y="362" width="150" height="40" rx="8"/><rect x="236" y="198" width="150" height="40" rx="8"/><rect x="414" y="166" width="132" height="40" rx="8"/></g>
+<text x="381" y="389">Школа № 12</text><text x="311" y="225">Садовая, 8</text><text x="480" y="193">Имя мамы</text></g>
+</svg>
+</header>
+<div id="bar"><div class="in" aria-live="polite"><span>Код дела:</span><b id="c1">??</b><b id="c2">????</b><b id="c3">?????</b></div></div>
+<main>
+<section class="band" id="s1"><div class="in">
+<h2>Станция 1. Найди след</h2>
+<p>Перед тобой открытая страница Артема. Нажми на записи, которые раскрывают что-то личное, и собери досье. Подумай до нажатия: ложные следы считаются.</p>
+<div class="feed" id="feed"></div>
+<h3 id="dh"></h3>
+<ul class="dos" id="dos"></ul>
+<div id="key" hidden>
+<h3>Какие две записи вместе подсказывают вору, где и когда будет пустая квартира?</h3>
+<form class="code" id="kf"><label for="ki">Номера двух записей<input id="ki" type="text" inputmode="numeric" maxlength="5" autocomplete="off"></label><button class="go">Проверить</button></form>
+<div class="say" id="ks" role="status"></div>
+</div></div></section>
+<section class="band" id="s2"><div class="in">
+<h2>Станция 2. Кто идет по следу</h2>
+<p class="wait">Откроется, когда найдешь первую часть кода.</p>
+<div class="body"><p>Выбери лучший ответ в каждой ситуации. Из букв верных ответов получится слово.</p>
+<div class="cases" id="cases"></div></div></div></section>
+<section class="band" id="s3"><div class="in">
+<h2>Станция 3. Замести следы</h2>
+<p class="wait">Откроется после станции 2.</p>
+<div class="body"><p>Выбери проблему, потом самый подходящий для нее инструмент. Каждый инструмент пригодится один раз.</p>
+<div class="pair"><div><h3>Проблемы Артема</h3><div id="pr"></div></div><div><h3>Инструменты</h3><div class="say" id="ps" role="status"></div><div id="tl"></div></div></div>
+<div id="trap" hidden><h3>Вопрос с подвохом. Артем все удалил. Можно ли считать, что следа больше нет?</h3>
+<div class="row"><button type="button" id="ty">Да, все чисто</button><button type="button" id="tn">Нет, что-то могло остаться</button></div><div class="say" id="ts" role="status"></div></div></div></div></section>
+<section class="band" id="s4"><div class="in">
+<h2>Дело закрыто. Теперь твоя очередь</h2>
+<p class="wait">Откроется, когда соберешь весь код.</p>
+<div class="body"><p>Составь личный чек-лист: не меньше трех правил «до публикации» и двух дел на сегодня. Выбери готовые или напиши свои. Имя указывать не нужно: лишних данных агентство не собирает.</p>
+<div class="pair"><fieldset><legend>Перед публикацией я проверяю</legend><div id="ka"></div><label for="oa">Свое правило</label><textarea id="oa" rows="2" maxlength="200"></textarea></fieldset>
+<fieldset><legend>Сегодня я сделаю</legend><div id="kb"></div><label for="ob">Свое дело</label><textarea id="ob" rows="2" maxlength="200"></textarea></fieldset></div>
+<p style="margin-top:20px"><label for="rf">Закончи фразу: «Раньше я думал(а), что интернет…, а теперь знаю, что…»</label><textarea id="rf" rows="3" maxlength="400"></textarea></p>
+<div id="list"></div></div></div></section>
+</main>
+<footer class="band"><div class="in">
+<details><summary>Источники квеста</summary><ol id="src"></ol></details>
+<p>Артем, его страница и записи выдуманы. Ответы сохраняются только в этом браузере. На общем компьютере после урока начни заново, чтобы их стереть.</p>
+<button type="button" id="rs">Начать заново и стереть ответы</button>
+<div class="row" id="rc" hidden><button type="button" id="ry">Да, стереть</button><button type="button" id="rn">Отмена</button></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const art=(bg,x)=>`<svg viewBox="0 0 200 112" aria-hidden="true"><path fill="${bg}" d="M0 0H200V112H0Z"/>${x}</svg>`;
+const posts=[
+[art('#8ecfc9','<path fill="#0b7f8c" d="M0 84H200V112H0Z"/><path fill="#e8853b" d="M58 88C54 58 92 48 120 56 148 60 152 88 146 90Z"/><circle cx="68" cy="68" r="19" fill="#f19a50"/><path fill="#f19a50" d="M51 60 50 40 64 51ZM85 60 86 40 72 51Z"/><path fill="none" stroke="#7a3d12" stroke-width="2.5" stroke-linecap="round" d="M58 67q4 4 8 0M71 67q4 4 8 0M144 86q22 2 22-16"/>'),'Рыжик опять спит'],
+[art('#f5b8a8','<path fill="#21505a" d="M62 112V70q0-18 22-20h32q22 2 22 20v42Z"/><path fill="#fff" d="M86 50h28l-14 24Z"/><circle cx="100" cy="30" r="19" fill="#f0c49a"/><path fill="#5b3217" d="M81 28q2-22 21-21 18 1 17 21-18-2-23-9-5 8-15 9Z"/><rect x="112" y="78" width="22" height="22" rx="4" fill="#ffd9c9"/><text x="123" y="94" font-size="13" font-weight="700" text-anchor="middle" fill="#0d333b">12</text>'),'На форме эмблема «Школа № 12». «7 „Б“ – лучшие!»'],
+[art('#fffaf0','<path fill="#9ad7e6" d="M14 10H186V102H14Z"/><path fill="#d98d5f" d="M62 34H162V102H62Z"/><g fill="#fff3cf"><path d="M72 44h16v14H72zM104 44h16v14h-16zM136 44h16v14h-16z"/></g><rect x="70" y="68" width="84" height="20" rx="3" fill="#0b5b8c"/><text x="112" y="82" font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">ул. Садовая, 8</text><path fill="none" stroke="#c9b48a" stroke-width="7" d="M14 10H186V102H14ZM44 10V102"/>'),'Вид из окна: «Мой пятый этаж»'],
+[art('#f3c36b','<path fill="#d9973d" d="M0 80H200V112H0Z"/><path fill="none" stroke="#fff" stroke-width="4" d="M120 80V26H184V80M120 42H184M120 60H184M141 26V80M163 26V80"/><circle cx="66" cy="72" r="24" fill="#fff"/><path fill="#0d333b" d="m66 60 11 8-4 13H59l-4-13Z"/><path stroke="#0d333b" stroke-width="2.5" d="M66 60V48M77 68l12-4M73 81l7 11M59 81l-7 11M55 68l-12-4"/>'),'«Тренировка во вторник и четверг в 18:00 в „Олимпе“. Кто со мной?»'],
+[art('#b7dcc9','<rect x="36" y="16" width="128" height="80" rx="10" fill="#0d333b"/><path fill="#ff8274" d="M88 36v40l34-20Z"/><circle cx="54" cy="86" r="4" fill="#ff8274"/><path stroke="#fff" stroke-width="3" d="M62 86h88"/>'),'Репост смешного ролика про физику'],
+[art('#7cc7d6','<path fill="#e9c684" d="M0 88H200V112H0Z"/><rect x="48" y="38" width="54" height="60" rx="8" fill="#d6362b"/><path fill="none" stroke="#0d333b" stroke-width="5" d="M64 38V24h22v14M112 52V40h28v12"/><rect x="96" y="52" width="60" height="46" rx="8" fill="#0b7f8c"/><path stroke="#fff" stroke-width="3" opacity=".6" d="M62 48v40M75 48v40M88 48v40M110 62v28M126 62v28M142 62v28"/>'),'Фото чемоданов: «Завтра всей семьей на море на 10 дней!»'],
+[art('#f7cdd2','<path fill="#fffaf0" d="M54 58H146V100H54Z"/><path fill="#d6362b" d="M54 58H146V70q-11 12-23 0-11 12-23 0-11 12-23 0-12 12-23 0Z"/><path stroke="#0b7f8c" stroke-width="6" d="M78 58V38M100 58V34M122 58V38"/><g fill="#ee8c2d"><circle cx="78" cy="31" r="5"/><circle cx="100" cy="27" r="5"/><circle cx="122" cy="31" r="5"/></g>'),'«С днем рождения, мама!» Отмечена Елена Викторовна'],
+[art('#c9c2b2','<rect x="28" y="22" width="122" height="44" rx="12" fill="#fff"/><path fill="#fff" d="M44 62v20l22-18Z"/><path stroke="#7c7c74" stroke-width="5" stroke-linecap="round" d="M44 38h86M44 51h54"/><rect x="100" y="76" width="84" height="22" rx="8" fill="#7c6b55"/><text x="142" y="91" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2 года назад</text>'),'Старый комментарий: грубая шутка про одноклассника']];
+const facts={2:['Школа и класс','школа № 12, 7 «Б»'],3:['Где живет','Садовая, дом напротив № 8, пятый этаж'],4:['Расписание','вторник и четверг, 18:00, «Олимп»'],6:['Когда никого нет дома','завтра и еще 10 дней'],7:['Имя мамы','Елена Викторовна'],8:['Повод для ссоры','грубая шутка двухлетней давности']};
+const A=(u,t)=>` <a href="${u}">${t}</a>`;
+const U={pb:'https://peterburg2.ru/news/eksperty-predupredili-rossiyan-ob-opasnosti-publikacii-otpusknyh-foto-s-geometkami-199038.html',ml:'https://news.mail.ru/society/68588150/',ex:'https://expert.ru/news/mvd-predupredilo-o-zvonkakh-moshennikov-detyam',ln:'https://lenta.ru/news/2021/11/09/job/'};
+const cases=[
+['Отпуск','Артем на море. Фото отличные, хочется выложить прямо сейчас.',[['К','Выложить с геометкой','Геометка показывает всем, что дома никого нет.'],['С','Выложить после возвращения и без геометки','Верно. Полиция предупреждает: по отпускным фото преступники понимают, что квартира пуста.'+A(U.pb,'Источник')],['М','Выложить, но без подписи','Море на фото и так видно. Подпись ничего не меняет.']],'С'],
+['Новая знакомая','«Привет! Скинь геопозицию, посмотрим, далеко ли мы живем»',[['О','Отправить, она же ровесница','За фото ровесницы может скрываться кто угодно.'],['А','Отправить место рядом с домом','Тоже опасно: мошенники просят и координаты просто известного места, а потом запугивают.'],['Л','Не отправлять. Если настаивает, рассказать взрослым','Верно. МВД предупреждает: под видом дружбы у подростков выманивают геопозицию, а потом угрожают.'+A(U.ml,'Источник')]],'Л'],
+['Звонок «из школы»','«Артем, 7 „Б“? Обновляем электронный журнал. Продиктуй код из СМС»',[['Е','Положить трубку и самому спросить классного руководителя','Верно. По такому коду мошенники получают доступ к «Госуслугам». Класс Артема они могли узнать с его страницы.'+A(U.ex,'Источник')],['Р','Продиктовать: звонящий знает мой класс','Класс виден на странице Артема. Это ничего не доказывает.'],['И','Попросить перезвонить и продиктовать потом','Код нельзя называть ни сейчас, ни потом.']],'Е'],
+['Старый комментарий','Новый одноклассник нашел ту самую грубую шутку и обиделся.',[['Т','Написать, что это было давно и не считается','Одноклассник прочитал это сегодня, и обидно ему сейчас.'],['Д','Удалить комментарий и извиниться','Верно. Старые посты читают и работодатели: в опросе 2021 года каждый пятый признался, что отказывал кандидатам из-за соцсетей.'+A(U.ln,'Источник')],['Н','Заблокировать одноклассника','Комментарий останется, обида тоже.']],'Д']];
+const probs=[['А','Его посты видит кто угодно',2],['Б','В ленте остался его собственный пост с адресом',4],['В','Знакомый без спроса выложил его фото',1],['Г','Поиск по имени выдает ссылку на устаревшие и неверные сведения о нем',3],['Д','Незнакомец пишет и угрожает',5]];
+const tools=['Попросить автора удалить снимок: по закону для публикации фото человека обычно нужно его согласие','Настройки приватности: открыть страницу только друзьям','Вместе с родителями подать заявление в поисковую систему, чтобы она убрала ссылку','Удалить запись самому','Не отвечать, сохранить скриншоты, сразу рассказать взрослым'];
+const ka=['Не видно ли на фото адреса, школы, документов или билетов?','Не сообщаю ли я, где я сейчас или когда нас не будет дома?','Согласны ли люди на фото, чтобы я его выложил(а)?','Не будет ли мне стыдно за этот пост через пять лет?','Не обидит ли это кого-нибудь?'];
+const kb=['Закрою страницу от посторонних','Отключу геометки в камере и соцсетях','Найду и удалю три старые записи, которые говорят обо мне лишнее','Проверю список друзей и уберу незнакомых','Поставлю сложный пароль и вход с подтверждением'];
+const src=[['Лаборатория Касперского. Исследование о детях в цифровом мире, опрос 2024 года','https://kids.kaspersky.ru/files/2025_02_Kaspersky_kids.pdf'],['Богданова А. Н., Федорова Г. А. Обучение школьников сбору, анализу и защите данных собственного цифрового следа, 2024','https://school.infojournal.ru/jour/article/download/816/800'],['Федеральная рабочая программа. Информатика (базовый уровень), 7–9 классы, 2025','https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_informatika-7-9_baza.pdf'],['Закон № 152-ФЗ «О персональных данных», статья 3','https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/'],['Закон № 264-ФЗ, статья 1: право требовать убрать ссылки из поиска','https://www.consultant.ru/document/cons_doc_LAW_182637/3d0cac60971a511280cbba229d9b6329c07731f7/'],['Гражданский кодекс РФ, статья 152.1 «Охрана изображения гражданина»','https://www.consultant.ru/document/cons_doc_LAW_5142/14c6c3902cffa17ab26d330b2fd4fae28e5cd059/'],['МВД предупредило о звонках мошенников детям. Эксперт, 17.01.2025',U.ex],['МВД: мошенники выслеживают школьников на сервисах знакомств. Новости Mail, 05.11.2025',U.ml],['Об опасности публикации отпускных фото с геометками. Peterburg2, 26.10.2025',U.pb],['Раскрыто влияние соцсетей на шансы устроиться на работу. Lenta.ru, 09.11.2021',U.ln]];
+const fresh=()=>({p:[],k:0,c:[[],[],[],[]],m:[],sel:0,t:0,a:[],b:[],oa:'',ob:'',rf:''});
+let S=fresh();const KEY='sled-kvest-1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)};
+const right=i=>S.c[i].includes(cases[i][3]);
+const say=(id,t,bad)=>{$(id).className='say'+(bad?' bad':'');$(id).innerHTML=t};
+const put=(id,h)=>{const f=document.activeElement?.id;$(id).innerHTML=h;if(f&&$(id).querySelector('#'+f))$(f).focus({preventScroll:true})};
+const items=()=>[[...S.a.map(i=>ka[i]),...S.oa.split('\n').map(x=>x.trim()).filter(Boolean)],[...S.b.map(i=>kb[i]),...S.ob.split('\n').map(x=>x.trim()).filter(Boolean)]];
+function list(){const [x,y]=items(),ok=x.length>2&&y.length>1,li=a=>a.length?`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>Пока пусто</p>';
+ put('list',`<h3>Мой цифровой след: личный чек-лист</h3><b>Перед публикацией я проверяю</b>${li(x)}<b>Сегодня я сделаю</b>${li(y)}${S.rf.trim()?`<p>${esc(S.rf.trim())}</p>`:''}<button class="go" type="button" id="cp" ${ok?'':'disabled'}>Скопировать чек-лист</button><p id="cs" role="status" style="margin:10px 0 0">${ok?'Готово! Скопируй и сохрани у себя или перепиши в тетрадь.':`Осталось добавить: правил – ${Math.max(0,3-x.length)}, дел – ${Math.max(0,2-y.length)}.`}</p>`)}
+function draw(){
+ const hits=Object.keys(facts).map(Number),n=hits.filter(h=>S.p.includes(h)).length,two=cases.every((_,i)=>right(i)),three=S.m.length===5&&S.t===2;
+ put('feed',posts.map(([s,t],i)=>{const k=i+1,on=S.p.includes(k),f=facts[k];return `<button type="button" class="post ${on?f?'hit':'safe':''}" id="p${k}" ${on?'aria-pressed="true"':'aria-pressed="false"'}>${s}<span><b>${k}.</b> ${t}${on?`<em>${f?'Улика: '+f[0].toLowerCase():'Ложный след: личного тут нет'}</em>`:''}</span></button>`}).join(''));
+ const miss=S.p.filter(x=>!facts[x]).length;$('dh').textContent=`Досье: найдено ${n} из 6`+(miss?`, ложных следов: ${miss}`:'');
+ put('dos',hits.map(h=>S.p.includes(h)?`<li><b>${facts[h][0]}</b>${facts[h][1]}</li>`:'<li class="q"><b>???</b>еще не найдено</li>').join(''));
+ $('key').hidden=n<6;$('kf').hidden=!!S.k;
+ if(S.k)say('ks','<b>Верно, код 36.</b> Запись 3 показывает, где квартира, запись 6 – когда она пуста. Кое-что сайт знает и без записей: когда Артем заходит, с какого устройства и что смотрит. Это пассивный след.');
+ [['s2',S.k],['s3',S.k&&two],['s4',S.k&&two&&three]].forEach(([i,o])=>{$(i).classList.toggle('open',!!o);$(i).classList.toggle('lock',!o)});
+ [['c1',S.k,'36','??'],['c2',two,'СЛЕД',cases.map((c,i)=>right(i)?c[3]:'?').join('')],['c3',three,'24135',probs.map(q=>S.m.includes(q[0])?q[2]:'?').join('')]].forEach(([i,o,a,b])=>{$(i).textContent=o?a:b;$(i).className=o?'on':''});
+ put('cases',cases.map(([h,q,o,r],i)=>{const d=right(i),last=S.c[i].at(-1),e=o.find(x=>x[0]===last);return `<div class="case"><h3>${h}</h3><div class="msg">${q}</div>${o.map(([l,t])=>`<button type="button" id="q${i}${o.findIndex(x=>x[0]===l)}" data-q="${i}" data-l="${l}" class="${S.c[i].includes(l)?l===r?'yes':'nope':''}" ${d||S.c[i].includes(l)?'disabled':''}><b>${l}</b><span>${t}</span></button>`).join('')}<div class="say ${e&&!d?'bad':''}" role="status">${e?e[2]:''}</div></div>`}).join(''));
+ put('pr',probs.map(([l,t,k],i)=>{const d=S.m.includes(l);return `<button type="button" id="b${i}" data-i="${i}" class="${d?'done':S.sel===i?'sel':''}" aria-pressed="${!d&&S.sel===i}" ${d?'disabled':''}><b>${l}.</b> ${t}${d?`<small>Инструмент ${k}: подходит</small>`:''}</button>`}).join(''));
+ put('tl',tools.map((t,i)=>{const d=probs.some(q=>q[2]===i+1&&S.m.includes(q[0]));return `<button type="button" id="t${i}" data-t="${i+1}" class="${d?'done':''}" ${d?'disabled':''}><b>${i+1}.</b> ${t}</button>`}).join(''));
+ $('trap').hidden=S.m.length<5;
+ if(S.t===2)say('ts','<b>Верно, код собран: 36 – СЛЕД – 24135.</b> У кого-то могли остаться скриншоты и репосты, а поисковик убирает только ссылку, сама страница никуда не девается.');
+ else say('ts',S.t?'Подумай еще: а если кто-то успел сделать скриншот?':'',1);
+ [['ka',ka,'a'],['kb',kb,'b']].forEach(([id,l,k])=>put(id,l.map((t,i)=>`<label class="ck"><input type="checkbox" id="${id}${i}" data-k="${k}" data-n="${i}" ${S[k].includes(i)?'checked':''}><span>${t}</span></label>`).join('')));
+ list();save()}
+const go=i=>$(i).scrollIntoView();
+$('start').onclick=()=>go('s1');
+$('feed').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.id.slice(1);if(!S.p.includes(k)){S.p.push(k);draw()}};
+$('kf').onsubmit=e=>{e.preventDefault();const v=$('ki').value.replace(/\D/g,'');if(v==='36'||v==='63'){S.k=1;draw()}else say('ks','Не то. Одна запись должна подсказать место, другая – время отъезда.',1)};
+$('cases').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.c[b.dataset.q].push(b.dataset.l);draw()};
+$('pr').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;draw()}};
+$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=probs[S.sel],k=+b.dataset.t;if(!q||S.m.includes(q[0]))return;
+ if(q[2]===k){S.m.push(q[0]);const nx=probs.findIndex(x=>!S.m.includes(x[0]));S.sel=nx<0?0:nx;say('ps',`Подходит: проблема ${q[0]} решена.`)}else say('ps',`Для проблемы ${q[0]} есть инструмент точнее. Подумай, кто может это исправить: сам Артем, другой человек, поисковик или взрослые?`,1);draw()};
+$('ty').onclick=()=>{if(S.t!==2){S.t=1;draw()}};$('tn').onclick=()=>{S.t=2;draw()};
+for(const id of ['ka','kb'])$(id).onchange=e=>{const {k,n}=e.target.dataset;S[k]=e.target.checked?[...S[k],+n].sort():S[k].filter(x=>x!==+n);list();save()};
+for(const id of ['oa','ob','rf'])$(id).oninput=e=>{S[id]=e.target.value;list();save()};
+$('list').onclick=async e=>{if(e.target.id!=='cp')return;const [x,y]=items();try{await navigator.clipboard.writeText('Мой цифровой след\n\nПеред публикацией я проверяю:\n'+x.map(t=>'☐ '+t).join('\n')+'\n\nСегодня я сделаю:\n'+y.map(t=>'☐ '+t).join('\n')+(S.rf.trim()?'\n\n'+S.rf.trim():''));$('cs').textContent='Скопировано.'}catch{$('cs').textContent='Браузер не дал скопировать. Выдели текст чек-листа и скопируй вручную.'}};
+$('rs').onclick=()=>{$('rc').hidden=false;$('rs').hidden=true;$('rn').focus()};
+$('rn').onclick=()=>{$('rc').hidden=true;$('rs').hidden=false;$('rs').focus()};
+$('ry').onclick=()=>{S=fresh();fill();say('ks','');say('ps','');draw();$('rc').hidden=true;$('rs').hidden=false;scrollTo(0,0)};
+const fill=()=>{$('ki').value='';for(const i of ['oa','ob','rf'])$(i).value=S[i]};
+$('src').innerHTML=src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+const boot=d=>{let o=d&&d.p?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S={...fresh(),...(o||{})};fill();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
