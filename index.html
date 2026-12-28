@@ -11,14 +11,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Dela Gothic One","Golos Text",sans-serif;font-weight:400;line-height:1.1;margin:0 0 14px;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(25px,4vw,36px)}h3{font-size:19px;line-height:1.3;margin:0 0 8px}
 p{margin:0 0 14px;max-width:68ch}
 .band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
 header{background:var(--sea);color:#fff}
-header .band{padding-bottom:24px}
-header svg{display:block;width:100%;height:clamp(250px,36vw,400px)}
+header .band{padding-bottom:12px}header p{font-size:19px;max-width:62ch}
+header svg{display:block;width:100%;height:clamp(180px,19vw,340px)}
+main{flex:1;display:flex}main>section{flex:1}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;text-align:start}
 button:hover:not(:disabled){border-color:var(--sea)}button:disabled{cursor:default}
@@ -26,21 +27,31 @@ button:hover:not(:disabled){border-color:var(--sea)}button:disabled{cursor:defau
 .go{background:var(--hotbg);border-color:var(--hotbg);color:#fff;font-weight:700}
 .go:disabled{opacity:.5}
 input[type=text],textarea{min-height:44px;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:9px 12px}
-#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
-#bar .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#bar span{font-size:15px}#bar b{font-family:"Dela Gothic One",sans-serif;font-weight:400;border:2px dashed var(--bg);border-radius:8px;padding:2px 12px}
-#bar b.on{background:#ffd9c9;color:#0d333b;border:2px solid #ffd9c9}
+#bar{position:sticky;top:0;z-index:5;background:#0d333b;color:#fdf0d2;padding:10px max(5vw,16px)}
+#bar .in{display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#bar button{background:none;border-color:transparent;padding:6px 12px;font-size:16px;min-height:44px}
+#bar #who{font-weight:700;border-color:#4b6f78}#who small{font-weight:400;font-size:14px;margin-inline-start:8px;text-decoration:underline;text-underline-offset:3px}
+#steps{display:flex;gap:4px;flex-wrap:wrap}#steps button:disabled{opacity:.5}#steps button[aria-current]{background:#fdf0d2;color:#0d333b;font-weight:700}
+#bar button:hover:not(:disabled){border-color:#fdf0d2}#bar :focus-visible{outline-color:#ff8274}
+#code{display:flex;gap:6px;align-items:center}#code b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:15px;border:2px dashed #7f9aa0;border-radius:8px;padding:2px 9px}#code b.on{background:#ffd9c9;color:#0d333b;border:2px solid #ffd9c9}
+h2:focus{outline:none}.nx{margin-top:26px}.nx:empty{display:none}.nx .go{font-size:18px;padding:12px 24px}
 section:nth-of-type(even){background:light-dark(#d8eeea,#0c3a43)}
-.lock{opacity:.75}.lock .body{display:none}.open .wait{display:none}
-.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0 26px}
+.work .dos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media(min-width:900px){.work.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}.work.two .file{background:var(--card);border-radius:18px;padding:20px 22px;margin-top:18px;position:sticky;top:90px}}
+.two .feed{grid-template-columns:1fr;gap:10px}.two .post{flex-direction:row;align-items:center}.two .post>span{flex:1}.two .lab{align-self:stretch;flex:0 0 132px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}.two .lab b{margin:0}
+.nw{white-space:nowrap}.chat .lab{flex-basis:76px}
 .post{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:16px}
-.post svg{display:block;width:100%}.post span{padding:10px 14px 12px;display:block}
+.post svg{display:block;width:100%}.post>span{padding:10px 14px 12px;display:block}
 .post.hit{border-color:var(--hot);background:var(--no)}.post.safe{background:var(--ok)}
 .lab{display:block;font-style:normal;background:light-dark(#e3f0ef,#1d5560);padding:9px 14px;font-size:15px}.lab b{margin-inline-end:8px}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-top:18px}.roles button{padding:18px;border-radius:18px}.roles b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:21px;line-height:1.2}.roles span{display:block;margin-top:6px}.roles .w{font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 28px}.roles button{padding:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.roles svg{display:block;width:100%;flex:none}.roles .tx{padding:16px 18px 20px;margin:0}.roles .pk{color:var(--hot);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.roles{grid-template-columns:1fr;gap:12px}.roles button{flex-direction:row;align-items:stretch}.roles svg{width:104px;height:59px;margin:16px 0 0 14px;border-radius:8px}.roles .tx{flex:1;padding:14px 16px 16px}.two:not(.chat) .post{flex-direction:column;align-items:stretch}.two:not(.chat) .lab{flex:none;display:block;padding:6px 14px}.two:not(.chat) .lab b{margin-inline-end:8px}.chat .lab{flex-basis:62px;padding:9px 10px}#bar{top:-54px}#who small{display:none}#who::before{content:"‹ "}.st{display:none}#steps{flex:1 0 100%;justify-content:space-between;order:3}#steps button{padding:6px 14px;font-size:15px}#bar .in{gap:6px 8px}#code{gap:4px}#code b{font-size:11px;padding:2px 6px}#bar #who{padding:6px 10px;font-size:15px}}
+.roles b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:21px;line-height:1.2}.roles span{display:block;margin-top:6px}.roles .w{font-weight:700}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin:18px 0}.team>div{background:var(--card);border-radius:18px;padding:18px}.team input{text-transform:uppercase;font-weight:700;letter-spacing:.1em;margin-top:4px}
 .post em{display:block;font-style:normal;font-weight:700;margin-top:6px}
-.say{background:var(--ok);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:72ch}.say.bad{background:var(--no)}.say:empty{display:none}
+.say{background:var(--ok);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:72ch}.say.bad{background:var(--no)}.say:empty{display:none}section:nth-of-type(even) .say:not(.bad){background:var(--card)}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin:0 0 20px;padding:0;list-style:none}
 .dos li{border-bottom:1px solid var(--line);padding:8px 0}.dos b{display:block}.dos .q{color:var(--soft)}
 form.code{display:flex;gap:10px;flex-wrap:wrap;align-items:end}form.code label{flex:0 1 240px}form.code input{font-size:22px;font-weight:700;letter-spacing:.1em}
@@ -57,7 +68,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:19px;paddi
 .ck{display:flex;gap:12px;align-items:start;padding:9px 0;cursor:pointer}.ck input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:#0b7f8c}
 #list{background:var(--card);border-radius:18px;padding:24px;margin-top:26px}#list ul{padding-left:22px;margin:6px 0 16px}#list li{margin:5px 0;overflow-wrap:anywhere}
 a{color:inherit;text-underline-offset:3px}ol li{margin:8px 0;overflow-wrap:anywhere}summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
-footer{background:var(--sea);color:#fff;font-size:15.5px}footer button{color:#fff;background:none;border-color:#fff}
+footer{background:var(--sea);color:#fff;font-size:15.5px;padding-block:22px!important}footer button{color:#fff;background:none;border-color:#fff}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -67,65 +78,55 @@ footer{background:var(--sea);color:#fff;font-size:15.5px}footer button{color:#ff
 <div class="band"><div class="in">
 <h1>Цифровой след: дело Артема</h1>
 <p>Привет, стажер! Ты в агентстве «Цифровой детектив». Семикласснику Артему написал незнакомец, который знает его школу, адрес и даже имя мамы. Артем уверяет, что никому этого не рассказывал. Выясни, откуда незнакомец все узнал, и помоги убрать лишнее из сети.</p>
-<p>Следы могли остаться в четырех местах, поэтому агенты работают группой. У каждого своя роль, свои улики и свой код.</p>
-<p><b>Правило агентства:</b> расследуем только дело Артема, он выдуманный. Искать данные одноклассников, учителей и других реальных людей нельзя.</p>
-<button class="go" id="start" type="button">Начать расследование</button>
 </div></div>
-<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Следы на песке у моря, к каждому привязана бирка: школа, адрес, имя мамы">
-<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b7f8c"/><stop offset="1" stop-color="#3fc0bf"/></linearGradient>
-<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9c684"/><stop offset="1" stop-color="#fbe7bd"/></linearGradient>
+<svg viewBox="-350 96 1500 324" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Следы на песке у моря, к трем привязаны бирки: школа, адрес, имя мамы">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9c684"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
 <g id="f"><path d="M-13-34C-13-54 13-56 15-34 16-18 9-12 8 0L-9 0C-10-12-14-20-13-34Z"/><path d="M-9 8H9C12 30-11 32-9 8Z"/></g></defs>
-<path fill="url(#w)" d="M0 0H800V190H0Z"/>
-<g fill="none" stroke="#bdeeea" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M90 38q30-12 60 0t60 0M470 26q30-12 60 0t60 0M290 72q30-12 60 0t60 0M650 80q25-10 50 0t50 0M30 96q25-10 50 0t50 0"/></g>
-<path fill="url(#s)" d="M0 150C120 110 210 172 340 146S590 108 800 152V420H0Z"/>
-<path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" d="M-10 150C120 110 210 172 340 146S590 108 810 152"/>
-<path fill="none" stroke="#c99f57" stroke-width="5" opacity=".5" d="M-10 164C120 124 210 186 340 160S590 122 810 166"/>
-<g fill="#b58542"><use href="#f" transform="translate(120 378) rotate(62)"/><use href="#f" transform="translate(196 318) rotate(66)"/><use href="#f" transform="translate(268 366) rotate(64)"/><use href="#f" transform="translate(346 290) rotate(60) scale(.94)"/><use href="#f" transform="translate(424 326) rotate(56) scale(.9)"/><use href="#f" transform="translate(484 248) rotate(50) scale(.84)"/><use href="#f" transform="translate(556 262) rotate(48) scale(.76)"/><use href="#f" transform="translate(602 200) rotate(44) scale(.66)"/></g>
+<path fill="url(#s)" d="M-420 176C-300 120-170 196 0 158S210 172 340 146 590 108 800 152 1080 112 1220 160V430H-420Z"/>
+<path fill="none" stroke="#c99f57" stroke-width="5" opacity=".5" d="M-420 191C-300 135-170 211 0 173S210 187 340 161 590 123 800 167 1080 127 1220 175"/>
+<path fill="none" stroke="#fff" stroke-width="13" d="M-420 176C-300 120-170 196 0 158S210 172 340 146 590 108 800 152 1080 112 1220 160"/>
+<g fill="#b58542"><use href="#f" transform="translate(-250 330) rotate(74)"/><use href="#f" transform="translate(-150 268) rotate(72)"/><use href="#f" transform="translate(-60 340) rotate(70)"/><use href="#f" transform="translate(40 276) rotate(66)"/><use href="#f" transform="translate(136 338) rotate(66)"/><use href="#f" transform="translate(236 262) rotate(64)"/><use href="#f" transform="translate(330 322) rotate(62)"/><use href="#f" transform="translate(426 242) rotate(60) scale(.94)"/><use href="#f" transform="translate(520 300) rotate(60) scale(.94)"/><use href="#f" transform="translate(620 226) rotate(58) scale(.9)"/><use href="#f" transform="translate(716 282) rotate(58) scale(.88)"/><use href="#f" transform="translate(812 214) rotate(56) scale(.84)"/><use href="#f" transform="translate(904 264) rotate(56) scale(.8)"/><use href="#f" transform="translate(990 200) rotate(54) scale(.76)"/><use href="#f" transform="translate(1072 240) rotate(54) scale(.72)"/></g>
 <g font-family="Golos Text,sans-serif" font-weight="700" font-size="20" fill="#0d333b" text-anchor="middle">
-<g fill="none" stroke="#d6362b" stroke-width="3"><path d="M268 366q20 18 44 16M346 290q-26-30-30-52M484 248q4-26-14-46"/></g>
-<g fill="#fffaf0"><rect x="306" y="362" width="150" height="40" rx="8"/><rect x="236" y="198" width="150" height="40" rx="8"/><rect x="414" y="166" width="132" height="40" rx="8"/></g>
-<text x="381" y="389">Школа № 12</text><text x="311" y="225">Садовая, 8</text><text x="480" y="193">Имя мамы</text></g>
+<g fill="none" stroke="#d6362b" stroke-width="3"><path d="M150 334q14 34 40 38M344 318q20 34 40 40M536 296q24 34 46 38"/></g>
+<g fill="#fffaf0"><rect x="186" y="354" width="136" height="38" rx="8"/><rect x="382" y="340" width="130" height="38" rx="8"/><rect x="580" y="316" width="122" height="38" rx="8"/></g>
+<text x="254" y="380">Школа № 12</text><text x="447" y="366">Садовая, 8</text><text x="641" y="342">Имя мамы</text></g>
 </svg>
 </header>
-<div id="bar"><div class="in" aria-live="polite"><span id="who">Код дела:</span><b id="c1">??</b><b id="c2">????</b><b id="c3">?????</b></div></div>
+<div id="bar" hidden><div class="in"><button type="button" id="who"></button><nav id="steps" aria-label="Этапы квеста"></nav><div id="code" aria-live="polite" aria-label="Код дела"><b id="c1">??</b><b id="c2">????</b><b id="c3">?????</b></div></div></div>
 <main>
-<section class="band" id="s0"><div class="in">
-<h2>Выбери роль</h2>
-<p>Договоритесь в группе, кто за что отвечает. Роли не должны повторяться: в конце понадобятся находки каждого.</p>
+<section class="band" id="s0" hidden><div class="in">
+<h2 tabindex="-1">Выбери роль</h2>
+<p>Следы могли остаться в четырех местах, поэтому агенты работают группой. Договоритесь, кто за что отвечает: у каждой роли свои задания и свой код.</p>
 <div class="roles" id="rl"></div>
+<p><b>Правило агентства:</b> расследуем только дело Артема, он выдуманный. Искать данные одноклассников, учителей и других реальных людей нельзя.</p>
 </div></section>
-<section class="band" id="s1"><div class="in">
-<h2>Станция 1. Найди след</h2>
-<p class="wait">Откроется, когда выберешь роль.</p>
+<section class="band" id="s1" hidden><div class="in">
+<h2 tabindex="-1">Станция 1. Найди след</h2>
 <div class="body"><p id="it"></p>
-<div class="feed" id="feed"></div>
-<h3 id="dh"></h3>
-<ul class="dos" id="dos"></ul>
+<div class="work" id="work"><div class="feed" id="feed"></div>
+<div class="file"><h3 id="dh"></h3>
+<ul class="dos" id="dos"></ul></div></div>
 <div id="key" hidden>
 <h3 id="kq"></h3>
 <form class="code" id="kf"><label for="ki">Два номера<input id="ki" type="text" inputmode="numeric" maxlength="5" autocomplete="off"></label><button class="go">Проверить</button></form>
 <div class="say" id="ks" role="status"></div>
-</div></div></div></section>
-<section class="band" id="s2"><div class="in">
-<h2>Станция 2. Кто идет по следу</h2>
-<p class="wait">Откроется, когда найдешь первую часть кода.</p>
+</div><div class="nx" id="n1"></div></div></div></section>
+<section class="band" id="s2" hidden><div class="in">
+<h2 tabindex="-1">Станция 2. Кто идет по следу</h2>
 <div class="body"><p>Выбери лучший ответ в каждой ситуации. Из букв верных ответов получится слово.</p>
-<div class="cases" id="cases"></div></div></div></section>
-<section class="band" id="s3"><div class="in">
-<h2>Станция 3. Замести следы</h2>
-<p class="wait">Откроется после станции 2.</p>
+<div class="cases" id="cases"></div><div class="nx" id="n2"></div></div></div></section>
+<section class="band" id="s3" hidden><div class="in">
+<h2 tabindex="-1">Станция 3. Замести следы</h2>
 <div class="body"><p>Выбери проблему, потом самый подходящий для нее инструмент. Каждый инструмент пригодится один раз.</p>
 <div class="pair"><div><h3>Проблемы Артема</h3><div id="pr"></div></div><div><h3>Инструменты</h3><div class="say" id="ps" role="status"></div><div id="tl"></div></div></div>
 <div id="trap" hidden><h3 id="tq"></h3>
-<div class="row"><button type="button" id="ty"></button><button type="button" id="tn">Нет, что-то могло остаться</button></div><div class="say" id="ts" role="status"></div></div></div></div></section>
-<section class="band" id="s5"><div class="in">
-<h2>Сбор группы</h2>
-<p class="wait">Откроется, когда соберешь весь код.</p>
+<div class="row"><button type="button" id="ty"></button><button type="button" id="tn">Нет, что-то могло остаться</button></div><div class="say" id="ts" role="status"></div></div><div class="nx" id="n3"></div></div></div></section>
+<section class="band" id="s5" hidden><div class="in">
+<h2 tabindex="-1">Сбор группы</h2>
 <div class="body"><p>Расскажи группе, что было на твоем участке и какая улика самая опасная. Потом обменяйтесь словами со станции 2 и впишите их сюда. Из четырех слов сложится фраза. Если какой-то роли в группе нет, спросите слово у соседей.</p>
-<div class="team" id="tm"></div><div class="say" id="ph" role="status"></div></div></div></section>
-<section class="band" id="s4"><div class="in">
-<h2>Дело закрыто. Теперь твоя очередь</h2>
-<p class="wait">Откроется, когда соберешь весь код.</p>
+<div class="team" id="tm"></div><div class="say" id="ph" role="status"></div><div class="nx" id="n5"></div></div></div></section>
+<section class="band" id="s4" hidden><div class="in">
+<h2 tabindex="-1">Дело закрыто. Теперь твоя очередь</h2>
 <div class="body"><p>Составь личный чек-лист: не меньше трех правил «до публикации» и двух дел на сегодня. Выбери готовые или напиши свои. Имя указывать не нужно: лишних данных агентство не собирает.</p>
 <div class="pair"><fieldset><legend>Перед публикацией я проверяю</legend><div id="ka"></div><label for="oa">Свое правило</label><textarea id="oa" rows="2" maxlength="200"></textarea></fieldset>
 <fieldset><legend>Сегодня я сделаю</legend><div id="kb"></div><label for="ob">Свое дело</label><textarea id="ob" rows="2" maxlength="200"></textarea></fieldset></div>
@@ -182,7 +183,7 @@ const roles=[
  no:'Не то. В одном сообщении Артем рассказал, из чего состоит пароль, в другом назвал недостающее слово.',
  trap:['Артем стер свои сообщения в чате. Можно ли считать, что их никто не видел?','Да, их же больше нет','Сообщения успели прочитать, а кто-то мог их скопировать. Поэтому пароль нужно менять, даже если переписка удалена.'],
  sum:'В игровом чате Артем выдал пароль, телефон и время, когда он дома один. Чат читают незнакомые люди.',
- posts:[[lab('14:02','Общий чат'),'«Всем привет! Кто сегодня строит замок?»'],[lab('14:05','Общий чат'),'«Мне 13, а в профиле поставил 18, чтобы пускали во все комнаты»'],[lab('14:11','Общий чат'),'«Пароль у меня везде один: кличка кота и 123. Зато не забуду!»'],[lab('14:20','Общий чат'),'«Ура, прошел седьмой уровень!»'],[lab('14:26','Общий чат'),'«Мама на работе до семи, так что я до вечера один»'],[lab('14:31','Общий чат'),'«Кто хочет в команду, звоните. Мой номер 8 9** ***-**-**»'],[lab('14:40','Общий чат'),'«Моему коту Рыжику сегодня три года!»'],[lab('14:52','Общий чат'),'«Меч купил маминой картой, она привязана к игре»']],
+ posts:[[lab('14:02',''),'«Всем привет! Кто сегодня строит замок?»'],[lab('14:05',''),'«Мне 13, а в профиле поставил 18, чтобы пускали во все комнаты»'],[lab('14:11',''),'«Пароль у меня везде один: кличка кота и 123. Зато не забуду!»'],[lab('14:20',''),'«Ура, прошел седьмой уровень!»'],[lab('14:26',''),'«Мама на работе до семи, так что я до вечера один»'],[lab('14:31',''),'«Кто хочет в команду, звоните. Мой номер <span class="nw">8 9** ***-**-**</span>»'],[lab('14:40',''),'«Моему коту Рыжику сегодня три года!»'],[lab('14:52',''),'«Меч купил маминой картой, она привязана к игре»']],
  facts:{2:['Возраст','13 лет, в профиле указано 18'],3:['Как устроен пароль','кличка кота и 123, везде одинаковый'],5:['Когда он один','до семи вечера'],6:['Телефон','номер написан в общем чате'],7:['Кличка кота','Рыжик'],8:['Деньги','к игре привязана мамина карта']},
  cases:[
  ['Подарок','«Дарим 10 000 монет! Введи логин и пароль от игры на нашем сайте»',[['А','Ввести, а пароль потом сменить','Вору хватит пары минут, чтобы войти раньше тебя.'],['К','Сначала отправить ссылку друзьям, пусть проверят','Так под удар попадут и друзья.'],['Т','Закрыть и поискать эту акцию на официальном сайте игры','Верно. Чтобы сделать подарок, игре не нужен твой пароль.']],'Т'],
@@ -237,9 +238,15 @@ const roles=[
  tools:['Взять для разных сайтов разные ники, не похожие на имя','Набрать в поиске свое имя и ник','Запретить приложению доступ к геопозиции','Выйти из аккаунта и очистить историю','Удалить страницу целиком'],
  ka:['Не будет ли мне стыдно за это через пять лет?','Пишу ли я под ником, по которому меня легко узнать?','Сказал(а) бы я это человеку в лицо?','Не раскрываю ли я что-то о своей семье?','Нужно ли этому сайту знать, где я нахожусь?'],
  kb:['Наберу в поиске свое имя и ник','Удалю страницу, которой больше не пользуюсь','Найду и удалю три старые записи, которые говорят обо мне лишнее','Проверю, какие приложения видят мою геопозицию','Выйду из своих аккаунтов на чужих компьютерах']}];
-const phrase=[1,0,2,3];
+const pics=[
+ art('#e9c684','<path fill="#0b7f8c" d="M0 0H200V26Q150 44 100 28T0 30Z"/><g fill="#b58542"><use href="#f" transform="translate(48 88) rotate(64) scale(.72)"/><use href="#f" transform="translate(92 66) rotate(64) scale(.72)"/></g><circle cx="140" cy="62" r="24" fill="#fffaf0" stroke="#0d333b" stroke-width="7"/><path stroke="#0d333b" stroke-width="10" stroke-linecap="round" d="m158 81 18 18"/>'),
+ art('#8ecfc9','<rect x="30" y="18" width="92" height="38" rx="12" fill="#fffaf0"/><path fill="#fffaf0" d="M44 50v20l20-16Z"/><rect x="78" y="58" width="94" height="38" rx="12" fill="#0b7f8c"/><path fill="#0b7f8c" d="M158 90v18l-20-14Z"/><path stroke="#0d333b" stroke-width="5" stroke-linecap="round" d="M46 32h58M46 44h36"/><path stroke="#fffaf0" stroke-width="5" stroke-linecap="round" d="M94 72h60M94 84h40"/>'),
+ art('#f5b8a8',fig(60,'#0b7f8c')+fig(140,'#21505a')+fig(100,'#d6362b')),
+ art('#b7cbe8','<rect x="44" y="14" width="112" height="86" rx="8" fill="#7c6b55"/><g fill="#fffaf0"><rect x="54" y="24" width="92" height="28" rx="4"/><rect x="54" y="62" width="92" height="28" rx="4"/></g><path stroke="#0d333b" stroke-width="6" stroke-linecap="round" d="M88 38h24M88 76h24"/><path fill="#d6362b" d="M118 12h22v26l-11-8-11 8Z"/>')].map(x=>x.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '));
+const phrase=[1,0,2,3],stages=[['s1','<span class="st">Станция </span>1'],['s2','<span class="st">Станция </span>2'],['s3','<span class="st">Станция </span>3'],['s5','Группа'],['s4','Чек-лист']];
+let op={};
 const fresh=()=>({p:[],k:0,c:[[],[],[],[]],m:[],sel:0,t:0,a:[],b:[],oa:'',ob:'',rf:''});
-const base=()=>({r:-1,g:roles.map(fresh),w:[]});
+const base=()=>({r:-1,g:roles.map(fresh),w:[],v:'s0'});
 let Z=base(),S=fresh(),R=roles[0];const KEY='sled-kvest-2';
 const word=x=>x.cases.map(c=>c[3]).join(''),nums=x=>x.probs.map(q=>q[2]).join('');
 const pick=r=>{Z.r=r;R=roles[r]||roles[0];S=Z.g[r]||fresh();({posts,facts,cases,probs,tools,ka,kb}=R)};
@@ -288,17 +295,18 @@ function team(){
  put('tm',roles.map((x,i)=>{const o=i===Z.r||Z.w.includes(i);return `<div><h3>${x.n}. ${x.w}</h3>${o?`<p><b>${word(x)}</b></p><p style="margin:0">${x.sum}</p>`:`<label for="w${i}">Слово коллеги<input id="w${i}" data-w="${i}" type="text" maxlength="4" autocomplete="off"></label>`}</div>`}).join(''));
  say('ph',all?`<b>${phrase.map(i=>word(roles[i])).join(' ').replace('СЛЕД ','СЛЕД – ')}.</b> Дело Артема раскрыто: незнакомцу хватило открытых записей с четырех участков.`:'')}
 function draw(){
- const chosen=Z.r>=0;$('who').textContent=chosen?R.n+'. Код дела:':'Код дела:';
- put('rl',roles.map((x,i)=>`<button type="button" id="r${i}" data-r="${i}" class="${i===Z.r?'sel':''}" aria-pressed="${i===Z.r}"><b>${x.n}</b><span class="w">${x.w}</span><span>${x.d}</span></button>`).join(''));
+ const chosen=Z.r>=0;$('who').innerHTML=R.n+'<small>сменить</small>';$('work').className='work'+(Z.r%2===1?' two':'')+(Z.r===1?' chat':'');
+ put('rl',roles.map((x,i)=>`<button type="button" id="r${i}" data-r="${i}" class="${i===Z.r?'sel':''}" aria-pressed="${i===Z.r}">${pics[i]}<span class="tx"><b>${x.n}</b><span class="w">${x.w}</span><span>${x.d}</span><span class="pk">${i===Z.r?'Продолжить':'Выбрать'}</span></span></button>`).join(''));
  $('it').textContent=R.intro;$('kq').textContent=R.q;$('tq').textContent='Вопрос с подвохом. '+R.trap[0];$('ty').textContent=R.trap[1];
- $('s1').classList.toggle('open',chosen);$('s1').classList.toggle('lock',!chosen);
  const hits=Object.keys(facts).map(Number),n=hits.filter(h=>S.p.includes(h)).length,two=cases.every((_,i)=>right(i)),three=S.m.length===5&&S.t===2;
  put('feed',posts.map(([s,t],i)=>{const k=i+1,on=S.p.includes(k),f=facts[k];return `<button type="button" class="post ${on?f?'hit':'safe':''}" id="p${k}" ${on?'aria-pressed="true"':'aria-pressed="false"'}>${s}<span><b>${k}.</b> ${t}${on?`<em>${f?'Улика: '+f[0].toLowerCase():'Ложный след: личного тут нет'}</em>`:''}</span></button>`}).join(''));
  const miss=S.p.filter(x=>!facts[x]).length;$('dh').textContent=`Досье: найдено ${n} из 6`+(miss?`, ложных следов: ${miss}`:'');
  put('dos',hits.map(h=>S.p.includes(h)?`<li><b>${facts[h][0]}</b>${facts[h][1]}</li>`:'<li class="q"><b>???</b>еще не найдено</li>').join(''));
  $('key').hidden=n<6;$('kf').hidden=!!S.k;
  if(S.k)say('ks',`<b>Верно, код ${R.key}.</b> ${R.yes}`);
- [['s2',S.k],['s3',S.k&&two],['s4',S.k&&two&&three],['s5',S.k&&two&&three]].forEach(([i,o])=>{$(i).classList.toggle('open',!!o);$(i).classList.toggle('lock',!o)});
+ op={s0:1,s1:chosen,s2:chosen&&!!S.k,s3:chosen&&!!S.k&&two};op.s4=op.s5=op.s3&&three;
+ if(!op[Z.v])Z.v='s0';view();
+ [['n1','s2','К станции 2'],['n2','s3','К станции 3'],['n3','s5','К сбору группы'],['n5','s4','К чек-листу']].forEach(([i,v,t])=>put(i,op[v]?`<button type="button" class="go" id="g${v}" data-v="${v}">${t}</button>`:''));
  [['c1',S.k,R.key,'??'],['c2',two,word(R),cases.map((c,i)=>right(i)?c[3]:'?').join('')],['c3',three,nums(R),probs.map(q=>S.m.includes(q[0])?q[2]:'?').join('')]].forEach(([i,o,a,b])=>{$(i).textContent=o?a:b;$(i).className=o?'on':''});
  put('cases',cases.map(([h,q,o,r],i)=>{const d=right(i),last=S.c[i].at(-1),e=o.find(x=>x[0]===last);return `<div class="case"><h3>${h}</h3><div class="msg">${q}</div>${o.map(([l,t])=>`<button type="button" id="q${i}${o.findIndex(x=>x[0]===l)}" data-q="${i}" data-l="${l}" class="${S.c[i].includes(l)?l===r?'yes':'nope':''}" ${d||S.c[i].includes(l)?'disabled':''}><b>${l}</b><span>${t}</span></button>`).join('')}<div class="say ${e&&!d?'bad':''}" role="status">${e?e[2]:''}</div></div>`}).join(''));
  put('pr',probs.map(([l,t,k],i)=>{const d=S.m.includes(l);return `<button type="button" id="b${i}" data-i="${i}" class="${d?'done':S.sel===i?'sel':''}" aria-pressed="${!d&&S.sel===i}" ${d?'disabled':''}><b>${l}.</b> ${t}${d?`<small>Инструмент ${k}: подходит</small>`:''}</button>`}).join(''));
@@ -308,9 +316,14 @@ function draw(){
  else say('ts',S.t?'Подумай еще: а если кто-то успел все это сохранить?':'',1);
  [['ka',ka,'a'],['kb',kb,'b']].forEach(([id,l,k])=>put(id,l.map((t,i)=>`<label class="ck"><input type="checkbox" id="${id}${i}" data-k="${k}" data-n="${i}" ${S[k].includes(i)?'checked':''}><span>${t}</span></label>`).join('')));
  team();list();save()}
-const go=i=>$(i).scrollIntoView();
-$('start').onclick=()=>go('s0');
-$('rl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.r!==Z.r){pick(+b.dataset.r);fill();say('ks','');say('ps','');draw()}go('s1')};
+function view(){
+ for(const i of ['s0','s1','s2','s3','s4','s5'])$(i).hidden=i!==Z.v;
+ document.querySelector('header').hidden=Z.v!=='s0';$('bar').hidden=Z.v==='s0';
+ put('steps',stages.map(([v,t])=>`<button type="button" id="v${v}" data-v="${v}" ${op[v]?'':'disabled'} ${v===Z.v?'aria-current="step"':''}>${t}</button>`).join(''))}
+const go=v=>{if(!op[v])return;Z.v=v;view();save();scrollTo({top:0,behavior:'instant'});$(v).querySelector('h2').focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+$('who').onclick=()=>go('s0');
+$('rl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.r!==Z.r){pick(+b.dataset.r);fill();say('ks','');say('ps','');draw()}go(op.s5?'s5':op.s3?'s3':op.s2?'s2':'s1')};
 $('tm').oninput=e=>{const i=+e.target.dataset.w,v=e.target.value.trim().toUpperCase().replace(/Ё/g,'Е');if(v===word(roles[i])){Z.w.push(i);const n=[...$('tm').querySelectorAll('input')].map(x=>[x.id,x.value]);team();n.forEach(([k,t])=>{if($(k))$(k).value=t});save()}};
 $('feed').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.id.slice(1);if(!S.p.includes(k)){S.p.push(k);draw()}};
 $('kf').onsubmit=e=>{e.preventDefault();const v=$('ki').value.replace(/\D/g,'');if([...v].sort().join('')===R.key){S.k=1;draw()}else say('ks',R.no,1)};
@@ -324,10 +337,10 @@ for(const id of ['oa','ob','rf'])$(id).oninput=e=>{S[id]=e.target.value;list();s
 $('list').onclick=async e=>{if(e.target.id==='pd')return savePdf();if(e.target.id!=='cp')return;const [x,y]=items();try{await navigator.clipboard.writeText('Мой цифровой след\n\nПеред публикацией я проверяю:\n'+x.map(t=>'☐ '+t).join('\n')+'\n\nСегодня я сделаю:\n'+y.map(t=>'☐ '+t).join('\n')+(S.rf.trim()?'\n\n'+S.rf.trim():''));$('cs').textContent='Скопировано.'}catch{$('cs').textContent='Браузер не дал скопировать. Выдели текст чек-листа и скопируй вручную.'}};
 $('rs').onclick=()=>{$('rc').hidden=false;$('rs').hidden=true;$('rn').focus()};
 $('rn').onclick=()=>{$('rc').hidden=true;$('rs').hidden=false;$('rs').focus()};
-$('ry').onclick=()=>{Z=base();pick(-1);fill();say('ks','');say('ps','');draw();$('rc').hidden=true;$('rs').hidden=false;scrollTo(0,0)};
+$('ry').onclick=()=>{Z=base();pick(-1);fill();say('ks','');say('ps','');draw();$('rc').hidden=true;$('rs').hidden=false;scrollTo({top:0,behavior:'instant'})};
 const fill=()=>{$('ki').value='';for(const i of ['oa','ob','rf'])$(i).value=S[i]};
 $('src').innerHTML=src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
-const boot=d=>{let o=d&&d.g?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}Z={...base(),...(o||{})};const h=/^#r([1-4])$/.exec(location.hash);pick(h?h[1]-1:Z.r);fill();draw()};
+const boot=d=>{let o=d&&d.g?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}Z={...base(),...(o||{})};const h=/^#r([1-4])$/.exec(location.hash);pick(h?h[1]-1:Z.r);if(h){if(Z.v==='s0')Z.v='s1';try{history.replaceState(null,'',location.pathname+location.search)}catch{}}fill();draw()};
 window.claude?.use?.('downloads').then(d=>{if(d){saver=d;canPdf=true;list()}}).catch(()=>{});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
