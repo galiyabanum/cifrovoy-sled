@@ -7,8 +7,9 @@
 <meta name="claude:search" content="Интерактивный веб-квест для 7 класса о цифровом следе и защите личных данных. Класс делится на группы, у каждого ученика своя роль: следопыт, аналитик чатов, адвокат или архивариус. У каждой роли свои улики, ситуации и код, в конце группа складывает общую фразу. Ученик составляет личный чек-лист и скачивает его в PDF. Страница в цветах моря и песка, с лентой постов, ситуациями и подбором инструментов. Образовательная игра, урок цифровой безопасности.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbe7bd,#0a2b33);--card:light-dark(#fffaf0,#123d47);--ink:light-dark(#0d333b,#fdf0d2);--soft:light-dark(#4b6166,#b9cfcf);--line:light-dark(#d9bf86,#2c6470);--sea:light-dark(#0b7f8c,#07525d);--hot:light-dark(#d6362b,#ff8274);--hotbg:#d6362b;--ok:light-dark(#d5f0ea,#0f5a5c);--no:light-dark(#ffdcd5,#6b2d2c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbe7bd;--card:#fffaf0;--ink:#0d333b;--soft:#4b6166;--line:#d9bf86;--sea:#0b7f8c;--hot:#d6362b;--hotbg:#d6362b;--ok:#d5f0ea;--no:#ffdcd5;--mint:#d8eeea;--msg:#e3f0ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a2b33;--card:#123d47;--ink:#fdf0d2;--soft:#b9cfcf;--line:#2c6470;--sea:#07525d;--hot:#ff8274;--ok:#0f5a5c;--no:#6b2d2c;--mint:#0c3a43;--msg:#1d5560}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a2b33;--card:#123d47;--ink:#fdf0d2;--soft:#b9cfcf;--line:#2c6470;--sea:#07525d;--hot:#ff8274;--ok:#0f5a5c;--no:#6b2d2c;--mint:#0c3a43;--msg:#1d5560}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +36,7 @@ input[type=text],textarea{min-height:44px;width:100%;border:2px solid var(--line
 #bar button:hover:not(:disabled){border-color:#fdf0d2}#bar :focus-visible{outline-color:#ff8274}
 #code{display:flex;gap:6px;align-items:center}#code b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:15px;border:2px dashed #7f9aa0;border-radius:8px;padding:2px 9px}#code b.on{background:#ffd9c9;color:#0d333b;border:2px solid #ffd9c9}
 h2:focus{outline:none}.nx{margin-top:26px}.nx:empty{display:none}.nx .go{font-size:18px;padding:12px 24px}
-section:nth-of-type(even){background:light-dark(#d8eeea,#0c3a43)}
+section:nth-of-type(even){background:var(--mint)}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0 26px}
 .work .dos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 @media(min-width:900px){.work.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}.work.two .file{background:var(--card);border-radius:18px;padding:20px 22px;margin-top:18px;position:sticky;top:90px}}
@@ -44,7 +45,7 @@ section:nth-of-type(even){background:light-dark(#d8eeea,#0c3a43)}
 .post{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:16px}
 .post svg{display:block;width:100%}.post>span{padding:10px 14px 12px;display:block}
 .post.hit{border-color:var(--hot);background:var(--no)}.post.safe{background:var(--ok)}
-.lab{display:block;font-style:normal;background:light-dark(#e3f0ef,#1d5560);padding:9px 14px;font-size:15px}.lab b{margin-inline-end:8px}
+.lab{display:block;font-style:normal;background:var(--msg);padding:9px 14px;font-size:15px}.lab b{margin-inline-end:8px}
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 28px}.roles button{padding:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.roles svg{display:block;width:100%;flex:none}.roles .tx{padding:16px 18px 20px;margin:0}.roles .pk{color:var(--hot);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.roles{grid-template-columns:1fr;gap:12px}.roles button{flex-direction:row;align-items:stretch}.roles svg{width:104px;height:59px;margin:16px 0 0 14px;border-radius:8px}.roles .tx{flex:1;padding:14px 16px 16px}.two:not(.chat) .post{flex-direction:column;align-items:stretch}.two:not(.chat) .lab{flex:none;display:block;padding:6px 14px}.two:not(.chat) .lab b{margin-inline-end:8px}.chat .lab{flex-basis:62px;padding:9px 10px}#bar{top:-54px}#who small{display:none}#who::before{content:"‹ "}.st{display:none}#steps{flex:1 0 100%;justify-content:space-between;order:3}#steps button{padding:6px 14px;font-size:15px}#bar .in{gap:6px 8px}#code{gap:4px}#code b{font-size:11px;padding:2px 6px}#bar #who{padding:6px 10px;font-size:15px}}
@@ -57,7 +58,7 @@ section:nth-of-type(even){background:light-dark(#d8eeea,#0c3a43)}
 form.code{display:flex;gap:10px;flex-wrap:wrap;align-items:end}form.code label{flex:0 1 240px}form.code input{font-size:22px;font-weight:700;letter-spacing:.1em}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:18px}
 .case{background:var(--card);border-radius:18px;padding:20px}
-.msg{background:light-dark(#e3f0ef,#1d5560);border-radius:4px 16px 16px 16px;padding:10px 14px;margin-bottom:14px}
+.msg{background:var(--msg);border-radius:4px 16px 16px 16px;padding:10px 14px;margin-bottom:14px}
 .case button{display:flex;gap:12px;width:100%;margin-top:8px;background:none}.case button b{font-family:"Dela Gothic One",sans-serif;font-weight:400}
 .case .yes{background:var(--ok);border-color:var(--sea)}.case .nope{background:var(--no)}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:18px}
@@ -140,7 +141,7 @@ footer{background:var(--sea);color:#fff;font-size:15.5px;padding-block:22px!impo
 <div class="row" id="rc" hidden><button type="button" id="ry">Да, стереть</button><button type="button" id="rn">Отмена</button></div>
 </div></footer>
 <script>
-{
+(()=>{'use strict';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const art=(bg,x)=>`<svg viewBox="0 0 200 112" aria-hidden="true"><path fill="${bg}" d="M0 0H200V112H0Z"/>${x}</svg>`;
 let posts=[
@@ -343,7 +344,7 @@ $('src').innerHTML=src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')
 const boot=d=>{let o=d&&d.g?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}Z={...base(),...(o||{})};const h=/^#r([1-4])$/.exec(location.hash);pick(h?h[1]-1:Z.r);if(h){if(Z.v==='s0')Z.v='s1';try{history.replaceState(null,'',location.pathname+location.search)}catch{}}fill();draw()};
 window.claude?.use?.('downloads').then(d=>{if(d){saver=d;canPdf=true;list()}}).catch(()=>{});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-}
+})();
 </script>
 </body>
 </html>
