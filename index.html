@@ -39,16 +39,26 @@ h2:focus{outline:none}.nx{margin-top:26px}.nx:empty{display:none}.nx .go{font-si
 section:nth-of-type(even){background:var(--mint)}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px;margin:18px 0 26px}
 .work .dos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-@media(min-width:900px){.work.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}.work.two .file{background:var(--card);border-radius:18px;padding:20px 22px;margin-top:18px;position:sticky;top:90px}}
-.two .feed{grid-template-columns:1fr;gap:10px}.two .post{flex-direction:row;align-items:center}.two .post>span{flex:1}.two .lab{align-self:stretch;flex:0 0 132px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}.two .lab b{margin:0}
-.nw{white-space:nowrap}.chat .lab{flex-basis:76px}
+@media(min-width:900px){.work.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}}
+
+.nw{white-space:nowrap}
+.list{grid-template-columns:1fr;gap:10px;max-width:820px}.list .post{flex-direction:row;align-items:center}.list .post>span{flex:1}.list .lab{align-self:stretch;flex:0 0 76px;display:flex;align-items:center}
+.post:not(button){border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.talk{max-width:760px;background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.talk .msg{margin:10px 0 0;max-width:85%}.me{align-self:flex-end;max-width:85%;background:#0b7f8c;color:#fff;border-radius:16px 4px 16px 16px;padding:10px 14px}.sys{background:var(--ok);border-radius:12px;padding:8px 14px;font-size:16px;max-width:85%}.sys.bad{background:var(--no)}.opts{display:flex;flex-direction:column;gap:8px;align-self:flex-end;align-items:flex-end;max-width:85%}.opts button{border-color:var(--sea);border-radius:16px 4px 16px 16px}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;margin-top:18px;align-items:start}.ladder ol{margin:0;padding:0;list-style:none}.ladder ol li{background:var(--card);border-radius:12px;padding:10px 16px;margin:0 0 10px}.ladder ol li.q{background:none;border:2px dashed var(--line)}.ladder button{display:block;width:100%;margin-bottom:10px}.ladder code{font:700 18px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.letter{background:var(--card);border-radius:18px;padding:20px 22px}.letter p{margin:0 0 8px}.q{color:var(--soft)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.who>div{background:var(--card);border-radius:14px;padding:14px 16px}.who>div.done{border:2px solid var(--sea)}.who p{margin:8px 0 0;font-weight:700}select{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:44px;width:100%;margin-top:8px;padding:6px 34px 6px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b7f8c' stroke-width='2.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.law .case button{width:auto;display:inline-block;margin:0;min-width:110px;text-align:center}.law .say{margin:0}.law .row+.say{margin-top:12px}
+.ck.find{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.ck.find.mine{background:var(--ok);border-color:var(--sea)}.roles .tk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cw{display:grid;gap:18px;max-width:640px}.cw label{display:block;font-weight:600;margin-bottom:6px}.cells{display:flex;gap:4px;padding-inline-start:calc(var(--o)*46px)}.cells>*{width:42px;height:42px;border:2px solid var(--line);border-radius:8px;background:var(--card);display:grid;place-items:center;font-style:normal;text-transform:uppercase}.cells .on{border-color:var(--hot);background:var(--no)}.cw input{max-width:240px;text-transform:uppercase;letter-spacing:.1em;margin-top:8px}.cw input::placeholder{text-transform:none;letter-spacing:0;color:var(--soft)}
+.zs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}.bins>div{background:var(--card);border-radius:16px;padding:12px;min-height:130px}.bins p{margin:12px 4px 0}.bin{width:100%;text-align:center;font-weight:700;border-color:var(--sea)}.list .lab{flex-basis:76px}
 .post{padding:0;overflow:hidden;display:flex;flex-direction:column;font-size:16px}
 .post svg{display:block;width:100%}.post>span{padding:10px 14px 12px;display:block}
 .post.hit{border-color:var(--hot);background:var(--no)}.post.safe{background:var(--ok)}
 .lab{display:block;font-style:normal;background:var(--msg);padding:9px 14px;font-size:15px}.lab b{margin-inline-end:8px}
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0 28px}.roles button{padding:0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.roles svg{display:block;width:100%;flex:none}.roles .tx{padding:16px 18px 20px;margin:0}.roles .pk{color:var(--hot);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.roles{grid-template-columns:1fr;gap:12px}.roles button{flex-direction:row;align-items:stretch}.roles svg{width:104px;height:59px;margin:16px 0 0 14px;border-radius:8px}.roles .tx{flex:1;padding:14px 16px 16px}.two:not(.chat) .post{flex-direction:column;align-items:stretch}.two:not(.chat) .lab{flex:none;display:block;padding:6px 14px}.two:not(.chat) .lab b{margin-inline-end:8px}.chat .lab{flex-basis:62px;padding:9px 10px}#bar{top:-54px}#who small{display:none}#who::before{content:"‹ "}.st{display:none}#steps{flex:1 0 100%;justify-content:space-between;order:3}#steps button{padding:6px 14px;font-size:15px}#bar .in{gap:6px 8px}#code{gap:4px}#code b{font-size:11px;padding:2px 6px}#bar #who{padding:6px 10px;font-size:15px}}
+@media(max-width:560px){.roles{grid-template-columns:1fr;gap:12px}.roles button{flex-direction:row;align-items:stretch}.roles svg{width:104px;height:59px;margin:16px 0 0 14px;border-radius:8px}.roles .tx{flex:1;padding:14px 16px 16px}.two:not(.chat) .post{flex-direction:column;align-items:stretch}.two:not(.chat) .lab{flex:none;display:block;padding:6px 14px}.two:not(.chat) .lab b{margin-inline-end:8px}.list .lab{flex-basis:62px;padding:9px 10px}#bar{top:-54px}#who small{display:none}#who::before{content:"‹ "}.st{display:none}#steps{flex:1 0 100%;justify-content:space-between;order:3}#steps button{padding:6px 14px;font-size:15px}#bar .in{gap:6px 8px}#code{gap:4px}#code b{font-size:11px;padding:2px 6px}#bar #who{padding:6px 10px;font-size:15px}}
 .roles b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:21px;line-height:1.2}.roles span{display:block;margin-top:6px}.roles .w{font-weight:700}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin:18px 0}.team>div{background:var(--card);border-radius:18px;padding:18px}.team input{text-transform:uppercase;font-weight:700;letter-spacing:.1em;margin-top:4px}
 .post em{display:block;font-style:normal;font-weight:700;margin-top:6px}
@@ -97,31 +107,31 @@ footer{background:var(--sea);color:#fff;font-size:15.5px;padding-block:22px!impo
 <main>
 <section class="band" id="s0" hidden><div class="in">
 <h2 tabindex="-1">Выбери роль</h2>
-<p>Следы могли остаться в четырех местах, поэтому агенты работают группой. Договоритесь, кто за что отвечает: у каждой роли свои задания и свой код.</p>
+<p>Следы могли остаться в четырех местах, поэтому агенты работают группой. Договоритесь, кто за что отвечает: у каждой роли свои задания, не похожие на остальные, и свой код.</p>
 <div class="roles" id="rl"></div>
 <p><b>Правило агентства:</b> расследуем только дело Артема, он выдуманный. Искать данные одноклассников, учителей и других реальных людей нельзя.</p>
 </div></section>
 <section class="band" id="s1" hidden><div class="in">
-<h2 tabindex="-1">Станция 1. Найди след</h2>
+<h2 tabindex="-1" id="h1"></h2>
 <div class="body"><p id="it"></p>
-<div class="work" id="work"><div class="feed" id="feed"></div>
+<div id="x1"></div><div id="o1"><div class="work" id="work"><div class="feed" id="feed"></div>
 <div class="file"><h3 id="dh"></h3>
 <ul class="dos" id="dos"></ul></div></div>
 <div id="key" hidden>
 <h3 id="kq"></h3>
 <form class="code" id="kf"><label for="ki">Два номера<input id="ki" type="text" inputmode="numeric" maxlength="5" autocomplete="off"></label><button class="go">Проверить</button></form>
 <div class="say" id="ks" role="status"></div>
-</div><div class="nx" id="n1"></div></div></div></section>
+</div></div><div class="nx" id="n1"></div></div></div></section>
 <section class="band" id="s2" hidden><div class="in">
-<h2 tabindex="-1">Станция 2. Кто идет по следу</h2>
-<div class="body"><p>Выбери лучший ответ в каждой ситуации. Из букв верных ответов получится слово.</p>
+<h2 tabindex="-1" id="h2"></h2>
+<div class="body"><p id="i2"></p><div id="x2"></div>
 <div class="cases" id="cases"></div><div class="nx" id="n2"></div></div></div></section>
 <section class="band" id="s3" hidden><div class="in">
-<h2 tabindex="-1">Станция 3. Замести следы</h2>
-<div class="body"><p>Выбери проблему, потом самый подходящий для нее инструмент. Каждый инструмент пригодится один раз.</p>
+<h2 tabindex="-1" id="h3"></h2>
+<div class="body"><p id="i3"></p><div id="x3"></div><div id="o3">
 <div class="pair"><div><h3>Проблемы Артема</h3><div id="pr"></div></div><div><h3>Инструменты</h3><div class="say" id="ps" role="status"></div><div id="tl"></div></div></div>
 <div id="trap" hidden><h3 id="tq"></h3>
-<div class="row"><button type="button" id="ty"></button><button type="button" id="tn">Нет, что-то могло остаться</button></div><div class="say" id="ts" role="status"></div></div><div class="nx" id="n3"></div></div></div></section>
+<div class="row"><button type="button" id="ty"></button><button type="button" id="tn">Нет, что-то могло остаться</button></div><div class="say" id="ts" role="status"></div></div></div><div class="nx" id="n3"></div></div></div></section>
 <section class="band" id="s5" hidden><div class="in">
 <h2 tabindex="-1">Сбор группы</h2>
 <div class="body"><p>Расскажи группе, что было на твоем участке и какая улика самая опасная. Потом обменяйтесь словами со станции 2 и впишите их сюда. Из четырех слов сложится фраза. Если какой-то роли в группе нет, спросите слово у соседей.</p>
@@ -239,6 +249,26 @@ const roles=[
  tools:['Взять для разных сайтов разные ники, не похожие на имя','Набрать в поиске свое имя и ник','Запретить приложению доступ к геопозиции','Выйти из аккаунта и очистить историю','Удалить страницу целиком'],
  ka:['Не будет ли мне стыдно за это через пять лет?','Пишу ли я под ником, по которому меня легко узнать?','Сказал(а) бы я это человеку в лицо?','Не раскрываю ли я что-то о своей семье?','Нужно ли этому сайту знать, где я нахожусь?'],
  kb:['Наберу в поиске свое имя и ник','Удалю страницу, которой больше не пользуюсь','Найду и удалю три старые записи, которые говорят обо мне лишнее','Проверю, какие приложения видят мою геопозицию','Выйду из своих аккаунтов на чужих компьютерах']}];
+// Свои задания аналитика, адвоката и архивариуса. У следопыта задания описаны выше.
+const T=[{h:['Найди след','Кто идет по следу','Замести следы'],i:['','Выбери лучший ответ в каждой ситуации. Из букв верных ответов получится слово.','Выбери проблему, потом самый подходящий для нее инструмент. Каждый инструмент пригодится один раз.']},
+{h:['Угадай пароль','Ответь в чате','Проверь пароли'],
+ i:['Прочитай, что Артем писал в общем чате игры, и угадай его пароль. Так ты увидишь, как быстро это сделал бы мошенник. Пароли настоящих людей подбирать нельзя.','Теперь ты отвечаешь вместо Артема. Сообщения приходят по одному. За каждый верный ответ получишь букву.','Артему нужен новый пароль. Нажимай на пароли по порядку: от самого слабого к самому надежному. Номера сложатся в код.'],
+ pw:[['Ryzhik','Просто кличка кота. Кто читал чат, проверит ее одной из первых.'],['Фонарь-жует-7-синих-облаков','Длинная бессмысленная фраза: запомнить легко, подобрать очень трудно.'],['t7Kq9mZx4','Случайные знаки угадать нельзя, но он короче фразы, и запомнить его трудно.'],['1234','Четыре цифры подряд пробуют в первую очередь.'],['Ryzhik2013','Длиннее, но кличка и год рождения Артема есть в сети.']],
+ end:'Чем пароль длиннее и чем меньше он связан с тобой, тем он надежнее. А после взлома пароль меняют сразу, даже если переписку уже удалили.'},
+{q:[[5,'Школа','школа № 12'],[1,'Дата рождения','14 мая 2013 года'],[8,'Поездка','уедет завтра, поезд в 9:40'],[3,'Фамилия','Рябов'],[7,'Неприятный случай','упал в столовой'],[4,'Где живет','второй подъезд']],h:['Кто проговорился','Вынеси решение','Составь просьбу'],
+ i:['Незнакомец узнал об Артеме шесть фактов, но сам Артем их не публиковал. Найди для каждого факта того, кто его выдал.','К тебе пришли восемь дел о публикациях. Реши, можно так делать или нельзя. За каждые два верных решения откроется буква.','Одноклассница не удаляет видео, где Артем упал. Помоги ему написать ей: в каждой строке выбери лучший вариант. Номера вариантов сложатся в код.'],
+ v:[['Одноклассница выкладывает видео, где Артем упал. Он против.',0,'Чтобы опубликовать изображение человека, обычно нужно его согласие.'+A('https://www.consultant.ru/document/cons_doc_LAW_5142/14c6c3902cffa17ab26d330b2fd4fae28e5cd059/','Статья 152.1 ГК РФ')],['Артем выкладывает фото с четырьмя друзьями. Он спросил каждого, все согласны.',1,'Согласие есть, лишнего на фото нет.'],['Клуб публикует список детей с фамилиями и датами рождения. Родителей не спросили.',0,'Для новости о победе полные данные детей не нужны.'],['Артем показывает фото кота. Ни людей, ни адреса на снимке нет.',1,'Личного здесь ничего нет.'],['Дима выкладывает скриншот личной переписки с Артемом, чтобы всех рассмешить.',0,'Артем писал одному Диме, а не всему классу.'],['Клуб показывает пустой зал после ремонта.',1,'На снимке нет людей и личных данных.'],['Бабушка выкладывает грамоту. Имя и школу она закрыла, Артем не против.',1,'Похвастаться можно и без личных данных.'],['Тетя пишет, каким поездом завтра приедет Артем, и ставит его имя.',0,'Посторонним незачем знать, где и когда он будет.']],
+ l:[['Начало',[[3,'Привет! Это Артем.'],[1,'Эй, ты!'],[5,'Уважаемая гражданка!']],'Начни спокойно и назови себя: так тебя скорее дослушают.'],['Что случилось',[[2,'Ты вечно все портишь.'],[5,'Ты выложила видео, где я упал в столовой.'],[4,'Ты сама знаешь, что сделала.']],'Назови, о какой записи речь, и не обвиняй во всем сразу.'],['Почему это важно',[[1,'Мне неприятно, и я не давал на это согласия.'],[3,'Над тобой тоже все смеются.'],[2,'Мне вообще все равно.']],'Скажи о себе: что ты чувствуешь и что согласия не было.'],['Просьба',[[4,'Сделай что-нибудь.'],[2,'Удали его, пожалуйста, сегодня.'],[5,'Удали, а то пожалеешь.']],'Просьба должна быть понятной, со сроком и без угроз.'],['Если не поможет',[[1,'Иначе я выложу видео с тобой.'],[3,'Ладно, забудь.'],[4,'Если не получится договориться, я попрошу помочь классного руководителя.']],'Не мсти и не сдавайся: дальше должен помогать взрослый.']],
+ end:'Просьба готова. Видео могли успеть сохранить, но просить все равно стоит: новых зрителей станет меньше.'},
+{h:['Наш или чужой','Разгадай кроссворд','Разбери архив'],
+ i:['Поиск выдал восемь находок, но не все они о нашем Артеме. Сверь их с карточкой, отметь все находки о нем и нажми «Проверить».','Впиши четыре слова о цифровом следе. Выделенные буквы сложатся в слово для группы.','Нажми на запись, потом на ящик, в который ее нужно убрать. Когда разберешь все, получишь код.'],
+ f:[['2022','Доска объявлений','«Артем, 34 года. Продаю гараж на Садовой»',0],['2023','Доска объявлений','«Продам самокат. Садовая, 11, спросить Артема»',1],['2022','Заброшенная страница','«Мой кот Рыжик и мама Лена»',1],['2021','Детский дневник','«Меня зовут Артем, я учусь во 2 „Б“, школа № 12»',1],['2025','Турнир по «Кубограду»','«Третье место: Артем Рябов, ник Кубик_77»',1],['2025','Карта велопрогулок','Кубик_99: маршрут по другому городу',0],['2024','Школьные новости','«Артем Рябов, 11 „А“, школа № 4, стал чемпионом»',0],['2024','Комментарий под роликом','Кубик_77: «Это смотрят только тупые»',1]],
+ card:['Артем Рябов, 13 лет','7 «Б», школа № 12, с первого класса','живет на Садовой, 11','мама Лена, кот Рыжик','в игре «Кубоград» занял третье место'],
+ w:[['СЛЕД',3,'Остается в сети после каждого твоего действия'],['РЕПОСТ',1,'Чужая запись, которой ты поделился у себя'],['ЛОГИН',0,'Имя, под которым входят на сайт'],['КОПИЯ',1,'Может остаться у других, даже если ты все удалил']],
+ b:['Удалить','Закрыть от посторонних','Оставить всем'],
+ z:[['Детская страница с именами всей семьи, Артем ею не пользуется',0,'Страница не нужна, а о семье рассказывает.'],['Семейные фото, которые смотрят бабушка и тетя',1,'Родным они нужны, а посторонним нет.'],['Грубый комментарий под чужим роликом',0,'Он обижает людей и портит впечатление об Артеме.'],['Отзыв о книге, без имени и адреса',2,'Личного здесь нет, пусть читают.'],['Карта своих велопрогулок, Артем по ней тренируется',1,'Самому Артему она пригодится, но другим видеть его дорогу незачем.'],['Новость о победе команды, без фамилий',2,'Хороший след тоже бывает, его удалять не нужно.']],
+ end:'Удалять все подряд не нужно: хороший след тоже остается. А копии удаленного могли сохраниться у других.'}];
+const codes=[['36','СЛЕД','24135'],['37','ТВОЙ','41532'],['13','ТВОЕ','35124'],['58','ДЕЛО','52413']];
 const pics=[
  art('#e9c684','<path fill="#0b7f8c" d="M0 0H200V26Q150 44 100 28T0 30Z"/><g fill="#b58542"><use href="#f" transform="translate(48 88) rotate(64) scale(.72)"/><use href="#f" transform="translate(92 66) rotate(64) scale(.72)"/></g><circle cx="140" cy="62" r="24" fill="#fffaf0" stroke="#0d333b" stroke-width="7"/><path stroke="#0d333b" stroke-width="10" stroke-linecap="round" d="m158 81 18 18"/>'),
  art('#8ecfc9','<rect x="30" y="18" width="92" height="38" rx="12" fill="#fffaf0"/><path fill="#fffaf0" d="M44 50v20l20-16Z"/><rect x="78" y="58" width="94" height="38" rx="12" fill="#0b7f8c"/><path fill="#0b7f8c" d="M158 90v18l-20-14Z"/><path stroke="#0d333b" stroke-width="5" stroke-linecap="round" d="M46 32h58M46 44h36"/><path stroke="#fffaf0" stroke-width="5" stroke-linecap="round" d="M94 72h60M94 84h40"/>'),
@@ -246,10 +276,10 @@ const pics=[
  art('#b7cbe8','<rect x="44" y="14" width="112" height="86" rx="8" fill="#7c6b55"/><g fill="#fffaf0"><rect x="54" y="24" width="92" height="28" rx="4"/><rect x="54" y="62" width="92" height="28" rx="4"/></g><path stroke="#0d333b" stroke-width="6" stroke-linecap="round" d="M88 38h24M88 76h24"/><path fill="#d6362b" d="M118 12h22v26l-11-8-11 8Z"/>')].map(x=>x.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '));
 const phrase=[1,0,2,3],stages=[['s1','<span class="st">Станция </span>1'],['s2','<span class="st">Станция </span>2'],['s3','<span class="st">Станция </span>3'],['s5','Группа'],['s4','Чек-лист']];
 let op={};
-const fresh=()=>({p:[],k:0,c:[[],[],[],[]],m:[],sel:0,t:0,a:[],b:[],oa:'',ob:'',rf:''});
+const fresh=()=>({p:[],k:0,d:[0,0,0],n:['','',''],a1:[],v:[],e:[],l:[],s:[],w2:[],z:[],y:null,c:[[],[],[],[]],m:[],sel:0,t:0,a:[],b:[],oa:'',ob:'',rf:''});
 const base=()=>({r:-1,g:roles.map(fresh),w:[],v:'s0'});
-let Z=base(),S=fresh(),R=roles[0];const KEY='sled-kvest-2';
-const word=x=>x.cases.map(c=>c[3]).join(''),nums=x=>x.probs.map(q=>q[2]).join('');
+let Z=base(),S=fresh(),R=roles[0];const KEY='sled-kvest-3';
+const word=x=>codes[roles.indexOf(x)][1];
 const pick=r=>{Z.r=r;R=roles[r]||roles[0];S=Z.g[r]||fresh();({posts,facts,cases,probs,tools,ka,kb}=R)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Z))}catch{}window.claude?.hot?.snapshot?.(()=>Z)};
 const right=i=>S.c[i].includes(cases[i][3]);
@@ -296,27 +326,58 @@ function team(){
  put('tm',roles.map((x,i)=>{const o=i===Z.r||Z.w.includes(i);return `<div><h3>${x.n}. ${x.w}</h3>${o?`<p><b>${word(x)}</b></p><p style="margin:0">${x.sum}</p>`:`<label for="w${i}">Слово коллеги<input id="w${i}" data-w="${i}" type="text" maxlength="4" autocomplete="off"></label>`}</div>`}).join(''));
  say('ph',all?`<b>${phrase.map(i=>word(roles[i])).join(' ').replace('СЛЕД ','СЛЕД – ')}.</b> Дело Артема раскрыто: незнакомцу хватило открытых записей с четырех участков.`:'')}
 function draw(){
- const chosen=Z.r>=0;$('who').innerHTML=R.n+'<small>сменить</small>';$('work').className='work'+(Z.r%2===1?' two':'')+(Z.r===1?' chat':'');
- put('rl',roles.map((x,i)=>`<button type="button" id="r${i}" data-r="${i}" class="${i===Z.r?'sel':''}" aria-pressed="${i===Z.r}">${pics[i]}<span class="tx"><b>${x.n}</b><span class="w">${x.w}</span><span>${x.d}</span><span class="pk">${i===Z.r?'Продолжить':'Выбрать'}</span></span></button>`).join(''));
- $('it').textContent=R.intro;$('kq').textContent=R.q;$('tq').textContent='Вопрос с подвохом. '+R.trap[0];$('ty').textContent=R.trap[1];
- const hits=Object.keys(facts).map(Number),n=hits.filter(h=>S.p.includes(h)).length,two=cases.every((_,i)=>right(i)),three=S.m.length===5&&S.t===2;
+ const chosen=Z.r>=0,own=Z.r>0;$('who').innerHTML=R.n+'<small>сменить</small>';
+ put('rl',roles.map((x,i)=>`<button type="button" id="r${i}" data-r="${i}" class="${i===Z.r?'sel':''}" aria-pressed="${i===Z.r}">${pics[i]}<span class="tx"><b>${x.n}</b><span class="w">${x.w}</span><span>${x.d}</span><span class="tk">${T[i].h.map((t,j)=>`${j+1}. ${t}`).join("<br>")}</span><span class="pk">${i===Z.r?'Продолжить':'Выбрать'}</span></span></button>`).join(''));
+ for(const n of [1,2,3]){$('h'+n).textContent=`Станция ${n}. ${T[Math.max(Z.r,0)].h[n-1]}`;put('x'+n,own?X[Z.r][n-1]():'')}
+ $('o1').hidden=$('o3').hidden=$('cases').hidden=own;$('i2').textContent=T[Math.max(Z.r,0)].i[1];$('i3').textContent=T[Math.max(Z.r,0)].i[2];
+ $('it').textContent=own?T[Z.r].i[0]:R.intro;$('kq').textContent=R.q;$('tq').textContent='Вопрос с подвохом. '+R.trap[0];$('ty').textContent=R.trap[1];
+ const hits=Object.keys(facts).map(Number),n=hits.filter(h=>S.p.includes(h)).length,one=own?S.d[0]:S.k,two=own?S.d[1]:cases.every((_,i)=>right(i)),three=own?S.d[2]:S.m.length===5&&S.t===2,cd=codes[Math.max(Z.r,0)];
  put('feed',posts.map(([s,t],i)=>{const k=i+1,on=S.p.includes(k),f=facts[k];return `<button type="button" class="post ${on?f?'hit':'safe':''}" id="p${k}" ${on?'aria-pressed="true"':'aria-pressed="false"'}>${s}<span><b>${k}.</b> ${t}${on?`<em>${f?'Улика: '+f[0].toLowerCase():'Ложный след: личного тут нет'}</em>`:''}</span></button>`}).join(''));
  const miss=S.p.filter(x=>!facts[x]).length;$('dh').textContent=`Досье: найдено ${n} из 6`+(miss?`, ложных следов: ${miss}`:'');
  put('dos',hits.map(h=>S.p.includes(h)?`<li><b>${facts[h][0]}</b>${facts[h][1]}</li>`:'<li class="q"><b>???</b>еще не найдено</li>').join(''));
  $('key').hidden=n<6;$('kf').hidden=!!S.k;
  if(S.k)say('ks',`<b>Верно, код ${R.key}.</b> ${R.yes}`);
- op={s0:1,s1:chosen,s2:chosen&&!!S.k,s3:chosen&&!!S.k&&two};op.s4=op.s5=op.s3&&three;
+ op={s0:1,s1:chosen,s2:chosen&&!!one,s3:chosen&&!!one&&!!two};op.s4=op.s5=op.s3&&!!three;
  if(!op[Z.v])Z.v='s0';view();
  [['n1','s2','К станции 2'],['n2','s3','К станции 3'],['n3','s5','К сбору группы'],['n5','s4','К чек-листу']].forEach(([i,v,t])=>put(i,op[v]?`<button type="button" class="go" id="g${v}" data-v="${v}">${t}</button>`:''));
- [['c1',S.k,R.key,'??'],['c2',two,word(R),cases.map((c,i)=>right(i)?c[3]:'?').join('')],['c3',three,nums(R),probs.map(q=>S.m.includes(q[0])?q[2]:'?').join('')]].forEach(([i,o,a,b])=>{$(i).textContent=o?a:b;$(i).className=o?'on':''});
+ [['c1',one,cd[0],'??'],['c2',two,cd[1],'????'],['c3',three,cd[2],'?????']].forEach(([i,o,a,b])=>{$(i).textContent=o?a:b;$(i).className=o?'on':''});
  put('cases',cases.map(([h,q,o,r],i)=>{const d=right(i),last=S.c[i].at(-1),e=o.find(x=>x[0]===last);return `<div class="case"><h3>${h}</h3><div class="msg">${q}</div>${o.map(([l,t])=>`<button type="button" id="q${i}${o.findIndex(x=>x[0]===l)}" data-q="${i}" data-l="${l}" class="${S.c[i].includes(l)?l===r?'yes':'nope':''}" ${d||S.c[i].includes(l)?'disabled':''}><b>${l}</b><span>${t}</span></button>`).join('')}<div class="say ${e&&!d?'bad':''}" role="status">${e?e[2]:''}</div></div>`}).join(''));
  put('pr',probs.map(([l,t,k],i)=>{const d=S.m.includes(l);return `<button type="button" id="b${i}" data-i="${i}" class="${d?'done':S.sel===i?'sel':''}" aria-pressed="${!d&&S.sel===i}" ${d?'disabled':''}><b>${l}.</b> ${t}${d?`<small>Инструмент ${k}: подходит</small>`:''}</button>`}).join(''));
  put('tl',tools.map((t,i)=>{const d=probs.some(q=>q[2]===i+1&&S.m.includes(q[0]));return `<button type="button" id="t${i}" data-t="${i+1}" class="${d?'done':''}" ${d?'disabled':''}><b>${i+1}.</b> ${t}</button>`}).join(''));
  $('trap').hidden=S.m.length<5;
- if(S.t===2)say('ts',`<b>Верно, код собран: ${R.key} – ${word(R)} – ${nums(R)}.</b> ${R.trap[2]}`);
+ if(S.t===2)say('ts',`<b>Верно, код собран: ${cd.join(' – ')}.</b> ${R.trap[2]}`);
  else say('ts',S.t?'Подумай еще: а если кто-то успел все это сохранить?':'',1);
  [['ka',ka,'a'],['kb',kb,'b']].forEach(([id,l,k])=>put(id,l.map((t,i)=>`<label class="ck"><input type="checkbox" id="${id}${i}" data-k="${k}" data-n="${i}" ${S[k].includes(i)?'checked':''}><span>${t}</span></label>`).join('')));
  team();list();save()}
+// --- отрисовка своих заданий
+const okBox=(n,t)=>`<div class="say" role="status"><b>Верно, ${n===1?'слово':'код'} ${codes[Z.r][n]}.</b> ${t}</div>`;
+const note=n=>S.n[n]?`<div class="say bad" role="status">${S.n[n]}</div>`:'<div class="say" role="status"></div>';
+const btn=(a,t,c='',d=0)=>`<button type="button" id="x${a.replace(/\W/g,'_')}" data-x="${a}" class="${c}" ${d?'disabled':''}>${t}</button>`;
+const X=[null,
+[()=>`<div class="feed list">${posts.map(([s,t],i)=>`<div class="post">${s}<span><b>${i+1}.</b> ${t}</span></div>`).join('')}</div>`+(S.d[0]?okBox(0,'Сообщение 3 объясняет, как устроен пароль, сообщение 7 называет кличку кота. Номера сообщений и есть код. И этот пароль у Артема везде один.'):`<form class="code" data-f="pw"><label for="fpw">Пароль Артема<input id="fpw" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="go">Войти</button></form>${note(0)}`),
+ ()=>{const cur=cases.findIndex((_,i)=>!right(i));return `<div class="talk">${cases.map(([h,q,o,r],i)=>{if(cur>=0&&i>cur)return '';const got=S.c[i].map(l=>o.find(x=>x[0]===l));return `<div class="msg"><b>${h}</b><br>${q}</div>${got.map(x=>`<div class="me">${x[1]}</div><div class="sys ${x[0]===r?'':'bad'}">${x[2]}${x[0]===r?` <b>Буква ${r}</b>`:' Попробуй ответить иначе.'}</div>`).join('')}${i===cur?`<div class="opts">${o.filter(x=>!S.c[i].includes(x[0])).map(x=>btn('say.'+x[0],x[1])).join('')}</div>`:''}`}).join('')}</div>`+(cur<0?okBox(1,'Назови его группе. Все четыре раза собеседник торопил, обещал подарок или просил молчать.'):'')},
+ ()=>`<div class="ladder"><ol>${[0,1,2,3,4].map(i=>S.m[i]===undefined?'<li class="q">???</li>':`<li><b>${S.m[i]+1}.</b> <code>${T[1].pw[S.m[i]][0]}</code><br>${T[1].pw[S.m[i]][1]}</li>`).join('')}</ol><div>${T[1].pw.map(([p],i)=>S.m.includes(i)?'':btn('pw.'+i,`<b>${i+1}.</b> <code>${p}</code>`)).join('')}${S.d[2]?'':note(2)}</div></div>`+(S.d[2]?okBox(2,T[1].end):'')],
+[()=>`<div class="feed">${posts.map(([s,t],i)=>`<div class="post">${s}<span><b>${i+1}.</b> ${t}</span></div>`).join('')}</div><div class="who">${T[2].q.map(([k,fh,ft])=>{const ok=S.a1.includes(k);return `<div class="${ok?'done':''}"><label for="s${'f'+k}"><b>${fh}</b><br>${ft}</label>${ok?`<p>Запись ${k}, верно</p>`:`<select id="sf${k}" data-k="${k}"><option value="">Кто выдал?</option>${posts.map((p,i)=>`<option value="${i+1}">${i+1}. ${/<b>(.*?):<\/b>/.exec(p[1])[1]}</option>`).join('')}</select>`}</div>`}).join('')}</div>`+(S.d[0]?okBox(0,'Мама (1) назвала дату рождения, клуб (3) – фамилию. Вместе это почти анкета, поэтому код состоит из их номеров. Сам Артем ничего из этого не писал.'):note(0)),
+ ()=>`<p><b>Буквы: ${[0,1,2,3].map(i=>S.v.length>i*2+1?'ТВОЕ'[i]:'?').join(' ')}</b></p><div class="law">${T[2].v.map(([t,a,w],i)=>{const ok=S.v.includes(i);return `<div class="case"><p><b>Дело ${i+1}.</b> ${t}</p>${ok?`<div class="say"><b>${a?'Можно.':'Нельзя.'}</b> ${w}</div>`:`<div class="row">${btn(`v.${i}.1`,'Можно')}${btn(`v.${i}.0`,'Нельзя')}</div>${S.e.includes(i)?'<div class="say bad" role="status">Подумай еще: спросили ли Артема и видно ли здесь личное?</div>':''}`}</div>`}).join('')}</div>`+(S.d[1]?okBox(1,'Назови его группе. Главный вопрос в каждом деле один: согласен ли человек?'):''),
+ ()=>`<div class="ladder"><div>${T[2].l.map(([h,o,why],i)=>S.l[i]?'':i&&!S.l[i-1]?'':`<h3>${i+1}. ${h}</h3>${o.map(([n,t])=>btn(`l.${i}.${n}`,`<b>${n}.</b> ${t}`)).join('')}`).join('')}${S.d[2]?okBox(2,T[2].end):note(2)}</div><div class="letter"><h3>Сообщение от Артема</h3>${T[2].l.map(([h,o],i)=>S.l[i]?`<p>${o.find(x=>x[0]===S.l[i])[1]}</p>`:`<p class="q">${h}…</p>`).join('')}</div></div>`],
+[()=>`<div class="ladder rev"><div>${T[3].f.map(([y,p,t],i)=>`<label class="ck find ${S.d[0]&&T[3].f[i][3]?'mine':''}"><input type="checkbox" id="xf${i}" data-c="${i}" ${S.s.includes(i)?'checked':''} ${S.d[0]?'disabled':''}><span><b>${i+1}. ${p}, ${y}</b><br>${t}</span></label>`).join('')}</div><div class="letter"><h3>Карточка Артема</h3>${T[3].card.map(t=>`<p>${t}</p>`).join('')}</div></div>`+(S.d[0]?okBox(0,'Находка 5 связывает имя Артема с ником, а находка 8 – ник с грубым комментарием. Поэтому код – их номера. Ник не прячет человека, если хотя бы раз появился рядом с именем.'):`<div class="row" style="margin-top:16px">${btn('chk','Проверить','go')}</div>${note(0)}`),
+ ()=>`<div class="cw">${T[3].w.map(([w,k,c],i)=>{const ok=S.w2.includes(i);return `<div><label for="cw${i}">${i+1}. ${c}</label><div class="cells" style="--o:${3-k}">${ok?[...w].map((x,j)=>`<b class="${j===k?'on':''}">${x}</b>`).join(''):[...w].map((x,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div>${ok?'':`<input type="text" id="cw${i}" data-w2="${i}" maxlength="${w.length}" autocomplete="off" placeholder="${w.length} ${w.length<5?'буквы':'букв'}">`}</div>`}).join('')}</div>`+(S.d[1]?okBox(1,'Назови его группе.'):note(1)),
+ ()=>`<div class="zs">${T[3].z.map(([t],i)=>S.z.includes(i)?'':btn('z.'+i,t,S.y===i?'sel':'')).join('')}</div>${S.d[2]?'':note(2)}<div class="bins">${T[3].b.map((b,j)=>`<div>${btn('b.'+j,b,'bin',S.d[2])}${T[3].z.map(([t,a,w],i)=>a===j&&S.z.includes(i)?`<p><b>${t}.</b> ${w}</p>`:'').join('')}</div>`).join('')}</div>`+(S.d[2]?okBox(2,T[3].end):'')]];
+const act=(a,p,q)=>{const x=T[Z.r];
+ if(a==='say'){const i=cases.findIndex((_,j)=>!right(j));S.c[i].push(p);if(cases.every((_,j)=>right(j)))S.d[1]=1}
+ if(a==='pw'){if(+codes[1][2][S.m.length]-1===+p){S.m.push(+p);S.n[2]='';if(S.m.length===5)S.d[2]=1}else S.n[2]='Среди оставшихся есть пароль слабее. Какой мошенник попробует раньше?'}
+ if(a==='v'){const i=+p;if(x.v[i][1]===+q){S.v.push(i);S.e=S.e.filter(j=>j!==i);if(S.v.length===8)S.d[1]=1}else if(!S.e.includes(i))S.e.push(i)}
+ if(a==='l'){if(codes[2][2][p]===q){S.l[p]=+q;S.n[2]='';if(S.l.length===5)S.d[2]=1}else S.n[2]=x.l[p][2]}
+ if(a==='chk'){const bad=x.f.filter((f,i)=>!!f[3]!==S.s.includes(i)).length;if(bad)S.n[0]=`Верно ${8-bad} из 8. Сверь возраст, школу и ник по буквам и цифрам. Посчитай, в каком классе Артем был раньше.`;else{S.n[0]='';S.d[0]=1}}
+ if(a==='z'){S.y=+p;S.n[2]=''}
+ if(a==='b'){if(S.y===null)S.n[2]='Сначала выбери запись.';else if(x.z[S.y][1]===+p){S.z.push(S.y);S.y=null;S.n[2]='';if(S.z.length===6)S.d[2]=1}else S.n[2]='Не тот ящик. Нужна ли запись Артему и есть ли в ней личное?'}
+ draw()};
+for(const n of [1,2,3]){const el=$('x'+n);
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)act(...b.dataset.x.split('.'))});
+ el.addEventListener('submit',e=>{e.preventDefault();const v=$('fpw').value.toLowerCase().replace(/\s/g,'');if(['рыжик123','ryzhik123','rizhik123','ryzhyk123'].includes(v)){S.d[0]=1;S.n[0]=''}else S.n[0]=v.includes('рыжик')?'Кличка верная. Перечитай, что Артем добавляет к ней.':'Не подходит. Найди, из чего состоит пароль, а потом недостающее слово.';draw()});
+ el.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const i=+t.dataset.c;S.s=t.checked?[...S.s,i]:S.s.filter(j=>j!==i);save()}
+  if(t.dataset.k&&t.value){if(t.value===t.dataset.k){S.a1.push(+t.value);S.n[0]='';if(S.a1.length===6)S.d[0]=1}else S.n[0]=`Запись ${t.value} этого не выдает. Посмотри и на подпись, и на картинку.`;draw()}});
+ el.addEventListener('input',e=>{const t=e.target;if(!t.dataset.w2)return;const i=+t.dataset.w2,w=T[3].w[i][0],v=t.value.trim().toUpperCase();if(v===w){S.w2.push(i);S.n[1]='';if(S.w2.length===4)S.d[1]=1;draw();const nx=el.querySelector('input');if(nx)nx.focus()}else if(v.length===w.length){S.n[1]=`Слово ${i+1} другое. Подсказка: первая буква ${w[0]}.`;const vals=[...el.querySelectorAll('input')].map(x=>[x.id,x.value]);draw();vals.forEach(([k,z])=>{if($(k))$(k).value=z})}});}
 function view(){
  for(const i of ['s0','s1','s2','s3','s4','s5'])$(i).hidden=i!==Z.v;
  document.querySelector('header').hidden=Z.v!=='s0';$('bar').hidden=Z.v==='s0';
